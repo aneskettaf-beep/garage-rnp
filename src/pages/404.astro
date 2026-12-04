@@ -1,0 +1,93 @@
+---
+import Base from '../layouts/Base.astro';
+import CallButton from '../components/CallButton.astro';
+import Icon from '../components/Icon.astro';
+import { sitePath } from '../utils/site-path';
+
+const links = [
+  { href: '/', label: 'Accueil' },
+  { href: '/pneus/', label: 'Pneus neufs et d’occasion' },
+  { href: '/entretien/', label: 'Entretien automobile' },
+  { href: '/contact/', label: 'Contact et horaires' },
+];
+---
+
+<Base
+  title="Page introuvable | Garage RNP"
+  description="Cette page n’existe pas ou a été déplacée. Retrouvez les pneus, l’entretien et les coordonnées du Garage RNP à Annecy."
+  noindex
+>
+  <section class="section">
+    <div class="container">
+      <p class="code" aria-hidden="true">404</p>
+      <h1>Page <span class="accent">introuvable</span></h1>
+      <p class="lead">
+        Cette page n’existe pas ou a été déplacée. Une question sur un pneu ou un entretien ? Le plus simple
+        est de nous appeler.
+      </p>
+      <CallButton />
+      <h2 class="underline nav-title">Continuer la visite</h2>
+      <ul class="links">
+        {
+          links.map((l) => (
+            <li>
+              <a href={sitePath(l.href)}>
+                <span>{l.label}</span>
+                <Icon name="arrow" size={20} />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .code {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 900;
+    font-size: clamp(4rem, 18vw, 8rem);
+    line-height: 1;
+    color: var(--red);
+    margin: 0 0 0.5rem;
+  }
+  .lead {
+    color: var(--muted);
+    font-size: 1.15rem;
+    max-width: 55ch;
+  }
+  .nav-title {
+    margin-top: 3rem;
+    font-size: 1.4rem;
+  }
+  .links {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0 0;
+    display: grid;
+    gap: 0.75rem;
+    max-width: 480px;
+  }
+  .links a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 52px;
+    padding: 0.75rem 1rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .links a:hover {
+    border-color: var(--red);
+  }
+  .links a :global(svg) {
+    color: var(--red);
+    flex-shrink: 0;
+  }
+</style>

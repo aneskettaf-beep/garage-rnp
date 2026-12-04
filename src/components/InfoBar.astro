@@ -1,0 +1,95 @@
+---
+// Bandeau d'infos : note Google (affichée, jamais balisée en AggregateRating), téléphone, horaires.
+import Icon from './Icon.astro';
+import { garage } from '../data/garage';
+
+const rating = garage.reviews.rating.toLocaleString('fr-FR', {
+  minimumFractionDigits: 1,
+  maximumFractionDigits: 1,
+});
+---
+
+<div class="infobar-wrap container">
+  <ul class="infobar" aria-label="Infos pratiques">
+    <li>
+      <a href={garage.links.googleMaps} target="_blank" rel="noopener">
+        <Icon name="star" />
+        <span><strong>{rating}/5</strong> · {garage.reviews.count} avis Google</span>
+        <span class="visually-hidden">(nouvel onglet)</span>
+      </a>
+    </li>
+    <li>
+      <a href={garage.phone.href} aria-label={`Appeler le garage au ${garage.phone.display}`}>
+        <Icon name="phone" />
+        <strong>{garage.phone.display}</strong>
+      </a>
+    </li>
+    <li>
+      <a href="#footer-hours">
+        <Icon name="clock" />
+        <span>Lun–Sam · <span class="more">voir les horaires</span></span>
+      </a>
+    </li>
+  </ul>
+</div>
+
+<style>
+  .infobar-wrap {
+    position: relative;
+    z-index: 2;
+  }
+  .infobar {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  li + li {
+    border-top: 1px solid var(--border);
+  }
+  a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 52px;
+    padding: 0.5rem 1rem;
+    text-decoration: none;
+  }
+  a:hover strong,
+  a:hover .more {
+    color: var(--red-hover);
+  }
+  a :global(svg) {
+    flex-shrink: 0;
+    color: var(--muted);
+  }
+  strong {
+    font-variant-numeric: tabular-nums;
+  }
+  .more {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  @media (min-width: 900px) {
+    .infobar {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    li + li {
+      border-top: 0;
+      border-left: 1px solid var(--border);
+    }
+    a {
+      min-height: 56px;
+    }
+  }
+  @media (min-width: 900px) {
+    .infobar-wrap {
+      margin-top: -2.5rem;
+    }
+  }
+</style>

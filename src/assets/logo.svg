@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 226 86" width="226" height="86">
+<defs><mask id="rnp-cut" maskUnits="userSpaceOnUse" x="-10" y="-10" width="242" height="104"><rect x="-10" y="-10" width="242" height="104" fill="#fff"/><rect x="-10" y="66" width="242" height="3" fill="#000"/></mask></defs>
+<path fill="#e10600" fill-rule="evenodd" mask="url(#rnp-cut)" d="M14.4 22L64.4 22L75.52 34L72.64 46L61.48 55L66 82L45 82L41.52 59L23.52 59L18 82L0 82ZM29.04 36L54.04 36L56.32 39L55.6 42L51.88 45L26.88 45ZM88.4 22L108.4 22L124.24 56L132.4 22L150.4 22L136 82L116 82L100.16 48L92 82L74 82ZM160.4 22L210.4 22L219.52 34L215.68 50L200.8 62L168.8 62L164 82L146 82ZM175.04 36L198.04 36L200.32 39L198.88 45L195.16 48L172.16 48Z"/>
+<path fill="none" stroke="#f4f4f5" stroke-width="2.8" stroke-linejoin="miter" stroke-linecap="butt" d="M30.88 0L20.88 0L18 12L28 12L29.44 6L24.44 6M53.6 12L55.76 3L59.48 0L66.48 0L63.6 12M54.8 7L64.8 7M89.2 12L92.08 0L102.08 0L100.64 6L90.64 6M95.64 6L99.2 12M124.8 12L126.96 3L130.68 0L137.68 0L134.8 12M126 7L136 7M173.28 0L163.28 0L160.4 12L170.4 12L171.84 6L166.84 6M208.88 0L198.88 0L196 12L206 12M197.44 6L205.44 6"/>
+</svg>

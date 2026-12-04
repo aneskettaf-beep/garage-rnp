@@ -1,0 +1,304 @@
+---
+import { getImage, Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import InfoBar from '../components/InfoBar.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import ReviewsBlock from '../components/ReviewsBlock.astro';
+import CallButton from '../components/CallButton.astro';
+import Icon from '../components/Icon.astro';
+import { garage, tyreFitting, otherServices, formatPrice } from '../data/garage';
+import { sitePath } from '../utils/site-path';
+import rayonnage from '../assets/photos/rayonnage-pneus.webp';
+import atelier from '../assets/photos/atelier.webp';
+
+// Photo hero optimisée une seule fois : la même URL sert au <img> et au préchargement.
+// 680 px = largeur native de la photo, jamais agrandie.
+const heroImage = await getImage({ src: rayonnage, width: 680, format: 'webp', quality: 78 });
+const hero = {
+  src: heroImage.src,
+  width: Number(heroImage.attributes.width ?? 680),
+  height: Number(heroImage.attributes.height ?? 453),
+};
+
+const minFitting = tyreFitting.reduce((min, p) => (p.price < min.price ? p : min));
+const minFittingLabel = formatPrice({ ...minFitting, label: '' });
+
+const keyPrices = [
+  ...tyreFitting.filter((p) => ['15–16 pouces', '17–18 pouces'].includes(p.label)).map((p) => ({
+    label: p.label,
+    price: formatPrice(p),
+  })),
+  ...otherServices.filter((p) => p.label === 'Crevaison').map((p) => ({ label: 'Réparation de crevaison', price: formatPrice(p) })),
+];
+
+const title = 'Pneus neufs et d’occasion, entretien à Annecy | Garage RNP';
+const description = `Garage RNP à Annecy (Pont de Tasset) : pneus neufs et d’occasion, montage et équilibrage dès ${minFittingLabel}, vidange et freinage. Réservation par téléphone.`;
+---
+
+<Base title={title} description={description} preloadImage={hero.src}>
+  <Hero image={hero} />
+  <InfoBar />
+
+  <section class="section services" aria-labelledby="services-title">
+    <div class="container">
+      <h2 id="services-title" class="underline">Pneus et entretien</h2>
+      <div class="cards">
+        <ServiceCard featured title="Pneus d’occasion" href="/pneus/#occasion" text="Pneus contrôlés à petit prix, selon le stock du moment.">
+          <Picture
+            src={rayonnage}
+            formats={['avif']}
+            fallbackFormat="webp"
+            widths={[480, 680]}
+            sizes="(min-width: 900px) 640px, 100vw"
+            alt=""
+            class="photo photo-occasion"
+          />
+        </ServiceCard>
+        <ServiceCard title="Pneus neufs" href="/pneus/" text="Toutes dimensions, montage et équilibrage sur place.">
+          <svg class="tread" viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice">
+            <rect class="tread-base" x="40" y="-20" width="230" height="200" rx="26" transform="rotate(-12 150 80)"></rect>
+            <g class="tread-grooves" transform="rotate(-12 150 80)">
+              <path d="M70 -10 L110 20 L150 -10 M70 20 L110 50 L150 20 M70 50 L110 80 L150 50 M70 80 L110 110 L150 80 M70 110 L110 140 L150 110 M70 140 L110 170 L150 140"></path>
+              <path d="M160 -10 L200 20 L240 -10 M160 20 L200 50 L240 20 M160 50 L200 80 L240 50 M160 80 L200 110 L240 80 M160 110 L200 140 L240 110 M160 140 L200 170 L240 140"></path>
+              <path class="tread-rib" d="M155 -20 V180"></path>
+            </g>
+          </svg>
+        </ServiceCard>
+        <ServiceCard title="Entretien automobile" href="/entretien/" text="Vidange, révision et freinage, toutes marques.">
+          <Picture
+            src={atelier}
+            formats={['avif']}
+            fallbackFormat="webp"
+            widths={[280, 510]}
+            sizes="(min-width: 900px) 220px, 58vw"
+            alt=""
+            class="photo photo-atelier"
+          />
+        </ServiceCard>
+      </div>
+    </div>
+  </section>
+
+  <div class="section prices-reviews">
+    <div class="container split">
+      <section class="prices" aria-labelledby="prices-title">
+        <h2 id="prices-title" class="underline">Tarifs</h2>
+        <p class="price-lead">
+          Montage &amp; équilibrage <strong class="from">dès {minFittingLabel}</strong>
+        </p>
+        <ul class="price-list">
+          {
+            keyPrices.map((p) => (
+              <li>
+                <span>{p.label}</span>
+                <span class="dots" aria-hidden="true" />
+                <strong>{p.price}</strong>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="note">
+          Entretien, vidange et freinage&nbsp;: le prix dépend du véhicule, appelez-nous pour un devis.
+        </p>
+        <a class="link-arrow" href={sitePath('/pneus/#tarifs')}>
+          <span>Voir tous les tarifs</span>
+          <Icon name="arrow" />
+        </a>
+      </section>
+      <ReviewsBlock />
+    </div>
+  </div>
+
+  <section class="section access" aria-labelledby="access-title">
+    <div class="container">
+      <h2 id="access-title" class="underline">Venir au garage</h2>
+      <div class="access-row">
+        <p class="address">
+          <Icon name="pin" />
+          <span>{garage.address.oneLine}</span>
+        </p>
+        <a class="btn btn-outline" href={garage.links.directions} target="_blank" rel="noopener">
+          <Icon name="pin" />
+          <span>Itinéraire</span>
+          <span class="visually-hidden">(Google Maps, nouvel onglet)</span>
+        </a>
+      </div>
+      <div class="booking">
+        <p>
+          <Icon name="phone" />
+          <strong>Réservation uniquement par téléphone</strong>
+        </p>
+        <CallButton variant="compact" />
+      </div>
+      <p class="more">
+        <a href={sitePath('/contact/')}>Horaires détaillés et plan d’accès</a>
+      </p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* Visuels des cartes (contenu de slot, rédigé ici). */
+  .tread {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .tread-base {
+    fill: #15171a;
+    stroke: var(--border);
+    stroke-width: 2;
+  }
+  .tread-grooves path {
+    fill: none;
+    stroke: #33363d;
+    stroke-width: 9;
+    stroke-linejoin: miter;
+  }
+  .tread-grooves .tread-rib {
+    stroke: #4a4e57;
+    stroke-width: 4;
+  }
+  .services :global(.photo-occasion) {
+    object-position: 70% 40%;
+  }
+  .services :global(.photo-atelier) {
+    object-position: 60% 50%;
+  }
+  .services :global(.visual img) {
+    filter: contrast(1.05) saturate(0.85) brightness(0.75);
+  }
+
+  .services {
+    padding-top: clamp(2.5rem, 6vw, 4rem);
+  }
+  .cards {
+    display: grid;
+    gap: 1rem;
+  }
+  @media (min-width: 900px) {
+    .cards {
+      grid-template-columns: 1.4fr 1fr;
+      gap: 1.25rem;
+    }
+    .cards > :global(.featured) {
+      grid-row: span 2;
+    }
+  }
+
+  .prices-reviews {
+    padding-top: 0;
+  }
+  .split {
+    display: grid;
+    gap: 1.25rem;
+  }
+  @media (min-width: 900px) {
+    .split {
+      grid-template-columns: 1.1fr 1fr;
+    }
+  }
+
+  .prices {
+    padding: clamp(1.5rem, 4vw, 2.25rem);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  .price-lead {
+    font-size: 1.125rem;
+    color: var(--muted);
+  }
+  .from {
+    display: block;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 900;
+    font-size: clamp(2.2rem, 6vw, 3rem);
+    line-height: 1.1;
+    color: var(--text);
+    margin-top: 0.25rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .price-list {
+    list-style: none;
+    margin: 0 0 1.25rem;
+    padding: 0;
+  }
+  .price-list li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    padding-block: 0.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .dots {
+    flex: 1;
+    min-width: 1rem;
+  }
+  .price-list strong {
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .note {
+    color: var(--muted);
+  }
+  .link-arrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: var(--tap);
+    font-weight: 600;
+    text-underline-offset: 4px;
+  }
+  .link-arrow:hover {
+    color: var(--red-hover);
+  }
+
+  .access {
+    padding-top: 0;
+  }
+  .access-row,
+  .booking {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+  }
+  .address,
+  .booking p {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin: 0;
+    font-size: 1.125rem;
+  }
+  .address :global(svg),
+  .booking p :global(svg) {
+    flex-shrink: 0;
+    color: var(--muted);
+    margin-top: 0.25rem;
+  }
+  .booking {
+    margin-top: 1.5rem;
+    padding: 1rem 1.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    justify-content: space-between;
+  }
+  .more {
+    margin-top: 0.5rem;
+  }
+  .more a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
+    color: var(--muted);
+    text-underline-offset: 4px;
+  }
+  .more a:hover {
+    color: var(--text);
+  }
+</style>

@@ -1,0 +1,191 @@
+---
+import { sitePath } from '../utils/site-path';
+
+/*
+ * Bandeau de consentement cookies (CNIL) — PRÊT MAIS NON UTILISÉ.
+ *
+ * Aujourd'hui le site ne dépose aucun cookie et ne charge aucun script tiers :
+ * aucun bandeau n'est requis. Ne l'activer que le jour où un outil soumis à
+ * consentement arrive (Google Ads, Google Analytics…).
+ *
+ * Activation :
+ *   1. Dans src/layouts/Base.astro, rendre le composant dans le slot `after-body`
+ *      (ou directement avant </body>) :
+ *        <CookieBanner enabled slot="after-body" />
+ *   2. Charger les scripts tiers UNIQUEMENT après consentement, en écoutant
+ *      l'événement émis par ce composant :
+ *        document.addEventListener('rnp:consent', (e) => {
+ *          if (e.detail.accepted) { ...injecter gtag.js ici... }
+ *        });
+ *      `window.rnpConsent` vaut aussi 'accepted' | 'refused' | null.
+ *      Aucun <script src="https://www.googletagmanager.com/..."> en dur dans le HTML.
+ *   3. Ajouter un lien « Gérer les cookies » (pied de page) portant l'attribut
+ *      `data-cookie-settings` : il rouvre le bandeau (retrait du consentement
+ *      aussi simple que le don).
+ *   4. Mettre à jour public/_headers (CSP) : ajouter les domaines de l'outil
+ *      (script-src, img-src, connect-src) et, si Astro inline le script de ce
+ *      composant dans le HTML, son empreinte sha256 dans script-src
+ *      (ou passer `vite.build.assetsInlineLimit: 0` dans astro.config).
+ *   5. Mettre à jour /confidentialite/ (finalités, durée, destinataires).
+ *
+ * Règles CNIL respectées : « Tout refuser » et « Tout accepter » au même niveau
+ * et de même apparence, pas de case pré-cochée, rien de chargé avant le choix,
+ * choix conservé 6 mois maximum puis redemandé, lien vers la politique.
+ */
+interface Props {
+  /** false par défaut : le composant ne rend rien. */
+  enabled?: boolean;
+}
+const { enabled = false } = Astro.props;
+---
+
+{
+  enabled && (
+    <div
+      class="cookie-banner"
+      role="dialog"
+      aria-modal="false"
+      aria-labelledby="cookie-title"
+      aria-describedby="cookie-desc"
+      data-cookie-banner
+      hidden
+    >
+      <div class="inner">
+        <p id="cookie-title" class="title">Cookies</p>
+        <p id="cookie-desc">
+          Avec votre accord, nous utilisons des cookies de mesure d’audience et de publicité. Vous pouvez
+          refuser : le site fonctionne de la même façon. Votre choix est conservé 6 mois.{' '}
+          <a href={sitePath('/confidentialite/')}>Politique de confidentialité</a>
+        </p>
+        <div class="actions">
+          <button type="button" class="btn choice" data-consent="refused">
+            Tout refuser
+          </button>
+          <button type="button" class="btn choice" data-consent="accepted">
+            Tout accepter
+          </button>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+{
+  enabled && (
+    <script>
+      const KEY = 'rnp-consent';
+      const MAX_AGE = 1000 * 60 * 60 * 24 * 182; // 6 mois maximum (CNIL)
+      type Choice = 'accepted' | 'refused';
+
+      const banner = document.querySelector<HTMLElement>('[data-cookie-banner]');
+
+      function read(): Choice | null {
+        try {
+          const raw = localStorage.getItem(KEY);
+          if (!raw) return null;
+          const { value, at } = JSON.parse(raw);
+          if ((value !== 'accepted' && value !== 'refused') || Date.now() - at > MAX_AGE) {
+            localStorage.removeItem(KEY);
+            return null;
+          }
+          return value;
+        } catch {
+          return null;
+        }
+      }
+
+      function apply(value: Choice | null) {
+        (window as any).rnpConsent = value;
+        if (value) {
+          document.dispatchEvent(new CustomEvent('rnp:consent', { detail: { accepted: value === 'accepted' } }));
+        }
+      }
+
+      function save(value: Choice) {
+        try {
+          localStorage.setItem(KEY, JSON.stringify({ value, at: Date.now() }));
+        } catch {
+          /* stockage indisponible : choix valable pour cette page seulement */
+        }
+        if (banner) banner.hidden = true;
+        apply(value);
+      }
+
+      const current = read();
+      apply(current);
+      if (banner && !current) banner.hidden = false;
+
+      banner?.querySelectorAll<HTMLButtonElement>('[data-consent]').forEach((btn) => {
+        btn.addEventListener('click', () => save(btn.dataset.consent as Choice));
+      });
+
+      document.querySelectorAll('[data-cookie-settings]').forEach((el) => {
+        el.addEventListener('click', (e) => {
+          e.preventDefault();
+          if (!banner) return;
+          banner.hidden = false;
+          banner.querySelector<HTMLButtonElement>('[data-consent]')?.focus();
+        });
+      });
+    </script>
+  )
+}
+
+<style>
+  .cookie-banner {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 60;
+    padding: 1rem var(--gutter) calc(1rem + env(safe-area-inset-bottom));
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.4);
+  }
+  .cookie-banner[hidden] {
+    display: none;
+  }
+  .inner {
+    max-width: var(--max);
+    margin-inline: auto;
+  }
+  .title {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 800;
+    font-size: 1.15rem;
+    margin-bottom: 0.25rem;
+  }
+  #cookie-desc a {
+    color: var(--text);
+    text-decoration: underline;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  /* Les deux choix ont exactement le même poids visuel. */
+  .choice {
+    flex: 1 1 160px;
+    background: var(--surface-2);
+    color: var(--text);
+    border-color: var(--text);
+  }
+  .choice:hover {
+    background: var(--border);
+  }
+  @media (min-width: 761px) {
+    .inner {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+    #cookie-desc {
+      margin: 0;
+      flex: 1;
+    }
+    .actions {
+      flex-shrink: 0;
+    }
+  }
+</style>

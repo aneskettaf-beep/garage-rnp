@@ -1,0 +1,145 @@
+---
+import Icon from './Icon.astro';
+import { garage, hours, nav } from '../data/garage';
+import { sitePath } from '../utils/site-path';
+const year = new Date().getFullYear();
+// '08:00' -> '8h', '08:30' -> '8h30'
+const fmt = (t: string) => {
+  const [h, m] = t.split(':');
+  return `${Number(h)}h${m === '00' ? '' : m}`;
+};
+---
+
+<footer class="site-footer">
+  <div class="container grid">
+    <div>
+      <p class="name">{garage.name}</p>
+      <p>
+        <a href={garage.links.googleMaps} rel="noopener" target="_blank" class="row">
+          <Icon name="pin" />
+          <span>{garage.address.oneLine}</span>
+        </a>
+      </p>
+      <p>
+        <a href={garage.phone.href} class="row">
+          <Icon name="phone" />
+          <span>{garage.phone.display}</span>
+        </a>
+      </p>
+      <p class="booking">Réservation uniquement par téléphone</p>
+    </div>
+
+    <div>
+      <p class="title" id="footer-hours">Horaires</p>
+      <table aria-labelledby="footer-hours">
+        <tbody>
+          {
+            hours.map((d) => (
+              <tr>
+                <th scope="row">{d.label}</th>
+                <td>
+                  {d.slots.length === 0
+                    ? 'Fermé'
+                    : d.slots.map(([o, c]) => `${fmt(o)}–${fmt(c)}`).join(', ')}
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div>
+      <p class="title">Plan du site</p>
+      <ul>
+        <li><a href={sitePath('/')}>Accueil</a></li>
+        {nav.map((item) => <li><a href={sitePath(item.href)}>{item.label}</a></li>)}
+        <li><a href={sitePath('/mentions-legales/')}>Mentions légales</a></li>
+        <li><a href={sitePath('/confidentialite/')}>Confidentialité</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container legal">
+    <p>© {year} {garage.name}. Annecy, Haute-Savoie.</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: #08090a;
+    border-top: 1px solid var(--border);
+    padding-top: 3rem;
+    padding-bottom: 6rem;
+    color: var(--muted);
+  }
+  .grid {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  }
+  .name,
+  .title {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 800;
+    color: var(--text);
+    font-size: 1.15rem;
+  }
+  .row {
+    display: inline-flex;
+    gap: 0.5rem;
+    align-items: flex-start;
+    min-height: var(--tap);
+    text-decoration: none;
+    color: var(--text);
+  }
+  .row :global(svg) {
+    color: var(--muted);
+    flex-shrink: 0;
+    margin-top: 0.15rem;
+  }
+  .booking {
+    color: var(--text);
+    font-weight: 600;
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    max-width: 320px;
+  }
+  th {
+    text-align: left;
+    font-weight: 600;
+    color: var(--text);
+    padding: 0.2rem 1rem 0.2rem 0;
+  }
+  td {
+    padding: 0.2rem 0;
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  ul a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
+    text-decoration: none;
+  }
+  ul a:hover {
+    color: var(--text);
+    text-decoration: underline;
+  }
+  .legal {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.9rem;
+  }
+  @media (min-width: 761px) {
+    .site-footer {
+      padding-bottom: 2rem;
+    }
+  }
+</style>

@@ -1,0 +1,192 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import CallButton from '../components/CallButton.astro';
+import { sitePath } from '../utils/site-path';
+import { garage, maintenanceServices } from '../data/garage';
+import atelier from '../assets/photos/atelier.webp';
+
+const title = 'Entretien automobile à Annecy : vidange, freins | Garage RNP';
+const description = `Vidange, révision et freinage à Annecy au Garage RNP. Le tarif dépend de votre véhicule : appelez le ${garage.phone.display} pour un prix et un rendez-vous.`;
+
+const providerRef = { '@id': `${garage.url}/#garage` };
+
+const jsonLd = maintenanceServices.map((s) => ({
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: s.title,
+  serviceType: s.title,
+  description: s.text,
+  provider: providerRef,
+  areaServed: { '@type': 'City', name: 'Annecy' },
+  url: `${garage.url}/entretien/`,
+}));
+---
+
+<Base title={title} description={description} breadcrumb={[{ name: 'Entretien', path: '/entretien/' }]} jsonLd={jsonLd}>
+  <section class="intro">
+    <div class="container intro-grid">
+      <div>
+        <p class="kicker">Garage RNP · Annecy</p>
+        <h1>Entretien automobile <span class="accent">à Annecy</span></h1>
+        <p class="lead">
+          Vidange, révision et freinage pour votre voiture, au garage du {garage.address.street} à Annecy.
+        </p>
+        <p class="price-note">Le tarif dépend de votre véhicule : appelez-nous pour un prix.</p>
+        <CallButton label={`Appeler le ${garage.phone.display}`} />
+      </div>
+      <figure class="photo">
+        <Image
+          src={atelier}
+          alt="L'atelier du Garage RNP : pont élévateur bleu au premier plan, pneus empilés et étagères d'outillage au fond"
+          widths={[340, 510]}
+          sizes="(min-width: 900px) 420px, (min-width: 600px) 510px, calc(100vw - 2rem)"
+          loading="eager"
+        />
+      </figure>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="services-title">
+    <div class="container">
+      <h2 id="services-title" class="underline">Nos prestations d'entretien</h2>
+      <ul class="cards">
+        {
+          maintenanceServices.map((s) => (
+            <li class="card">
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="block alt" aria-labelledby="cta-title">
+    <div class="container narrow">
+      <h2 id="cta-title" class="underline">Un prix pour votre véhicule</h2>
+      <p>
+        Ayez si possible votre carte grise sous la main quand vous appelez. La réservation se fait uniquement
+        par téléphone.
+      </p>
+      <CallButton label={`Appeler le ${garage.phone.display}`} />
+      <p class="crosslink">
+        Vous changez aussi de pneus ?{' '}
+        <a href={sitePath('/pneus/')}>Consultez nos tarifs de montage de pneus</a>.
+      </p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .intro {
+    padding-block: clamp(2.5rem, 7vw, 4.5rem);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .intro-grid {
+    display: grid;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  @media (min-width: 900px) {
+    .intro-grid {
+      grid-template-columns: minmax(0, 1fr) 420px;
+      gap: 3rem;
+    }
+  }
+
+  .kicker {
+    color: var(--muted);
+    margin-bottom: 0.75rem;
+  }
+
+  .lead {
+    max-width: 60ch;
+    font-size: 1.125rem;
+  }
+
+  .price-note {
+    display: inline-block;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+  }
+
+  .photo {
+    margin: 0;
+    max-width: 510px;
+    width: 100%;
+    justify-self: center;
+  }
+
+  .photo :global(img) {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+  }
+
+  .block {
+    padding-block: clamp(2.5rem, 7vw, 4.5rem);
+  }
+
+  .alt {
+    background: var(--surface);
+    border-block: 1px solid var(--border);
+  }
+
+  /* Même bord gauche que les autres titres : seule la longueur des lignes est limitée. */
+  .narrow {
+    max-width: var(--max);
+  }
+
+  .block p {
+    max-width: 65ch;
+  }
+
+  .cards {
+    list-style: none;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+  }
+
+  @media (min-width: 768px) {
+    .cards {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+  }
+
+  .card {
+    position: relative;
+    padding: 1.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+
+  .card p {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  .crosslink {
+    margin-top: 1.5rem;
+    color: var(--muted);
+  }
+
+  .crosslink a {
+    font-weight: 600;
+    color: var(--text);
+    text-decoration-color: var(--muted);
+    text-underline-offset: 3px;
+  }
+</style>

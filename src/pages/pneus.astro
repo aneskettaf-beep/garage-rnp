@@ -1,0 +1,279 @@
+---
+import Base from '../layouts/Base.astro';
+import CallButton from '../components/CallButton.astro';
+import Icon from '../components/Icon.astro';
+import PriceTable from '../components/PriceTable.astro';
+import { garage, tyreFitting, otherServices, formatPrice, type Price } from '../data/garage';
+import { sitePath } from '../utils/site-path';
+
+const minFitting = Math.min(...tyreFitting.map((p) => p.price));
+const minLabel = formatPrice({ label: '', price: minFitting, unit: 'roue' });
+
+const title = `Montage pneus à Annecy, tarifs dès ${minLabel} | Garage RNP`;
+const description = `Pneus neufs et d'occasion, montage de pneus achetés en ligne à Annecy. Montage et équilibrage dès ${minLabel}. Réservation par téléphone au ${garage.phone.display}.`;
+
+const providerRef = { '@id': `${garage.url}/#garage` };
+
+const offer = (p: Price, category: string) => ({
+  '@type': 'Offer',
+  itemOffered: { '@type': 'Service', name: `${category} : ${p.label}` },
+  price: p.price.toFixed(2),
+  priceCurrency: 'EUR',
+  priceSpecification: {
+    '@type': 'UnitPriceSpecification',
+    price: p.price.toFixed(2),
+    priceCurrency: 'EUR',
+    valueAddedTaxIncluded: true,
+    ...(p.unit ? { unitText: p.unit } : {}),
+  },
+});
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: 'Montage et équilibrage de pneus',
+    serviceType: 'Montage de pneus',
+    provider: providerRef,
+    areaServed: { '@type': 'City', name: 'Annecy' },
+    url: `${garage.url}/pneus/`,
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Tarifs pneus',
+      itemListElement: [
+        {
+          '@type': 'OfferCatalog',
+          name: 'Montage & équilibrage',
+          itemListElement: tyreFitting.map((p) => offer(p, 'Montage & équilibrage')),
+        },
+        {
+          '@type': 'OfferCatalog',
+          name: 'Autres prestations',
+          itemListElement: otherServices.map((p) => offer(p, 'Autres prestations')),
+        },
+      ],
+    },
+  },
+];
+
+const anchors = [
+  { href: '#neufs', label: 'Pneus neufs' },
+  { href: '#occasion', label: "Pneus d'occasion" },
+  { href: '#en-ligne', label: 'Pneus achetés en ligne' },
+  { href: '#tarifs', label: 'Tarifs' },
+];
+---
+
+<Base title={title} description={description} breadcrumb={[{ name: 'Pneus', path: '/pneus/' }]} jsonLd={jsonLd}>
+  <section class="intro">
+    <div class="container">
+      <p class="kicker">Garage RNP · Annecy</p>
+      <h1>Pneus neufs et d'occasion, <span class="accent">montage à Annecy</span></h1>
+      <p class="lead">
+        Vente de pneus neufs et d'occasion, montage et équilibrage, y compris pour les pneus que vous avez
+        achetés sur Internet. Le garage se trouve {garage.address.oneLine}.
+      </p>
+      <div class="cta-row">
+        <CallButton />
+        <a class="btn btn-outline" href="#tarifs">Voir les tarifs</a>
+      </div>
+      <nav class="anchors" aria-label="Sur cette page">
+        <ul>
+          {anchors.map((a) => <li><a href={a.href}>{a.label}</a></li>)}
+        </ul>
+      </nav>
+    </div>
+  </section>
+
+  <section id="neufs" class="block" aria-labelledby="neufs-title">
+    <div class="container narrow">
+      <h2 id="neufs-title" class="underline">Pneus neufs</h2>
+      <p>
+        Nous commandons des pneus neufs pour votre voiture, votre utilitaire ou votre 4×4. Pour connaître la
+        disponibilité et le prix, appelez-nous avec la dimension inscrite sur le flanc de vos pneus actuels
+        (par exemple 205/55 R16).
+      </p>
+      <p>Le montage et l'équilibrage sont faits sur place, au garage.</p>
+    </div>
+  </section>
+
+  <section id="occasion" class="block alt" aria-labelledby="occasion-title">
+    <div class="container narrow">
+      <h2 id="occasion-title" class="underline">Pneus d'occasion</h2>
+      <p>
+        Nous vendons des pneus d'occasion contrôlés, une solution économique pour remplacer un ou plusieurs
+        pneus. Le stock change souvent : les dimensions disponibles ne sont pas les mêmes d'une semaine à
+        l'autre.
+      </p>
+      {
+        garage.links.leboncoin ? (
+          <p class="actions">
+            <a class="btn btn-outline" href={garage.links.leboncoin} rel="noopener">
+              <span>Voir le stock sur Leboncoin</span>
+              <Icon name="external" />
+            </a>
+          </p>
+        ) : (
+          <p class="note">
+            Appelez le garage au <a href={garage.phone.href}>{garage.phone.display}</a> pour connaître le
+            stock disponible dans votre dimension.
+          </p>
+        )
+      }
+    </div>
+  </section>
+
+  <section id="en-ligne" class="block" aria-labelledby="en-ligne-title">
+    <div class="container narrow">
+      <h2 id="en-ligne-title" class="underline">Montage de pneus achetés sur Internet</h2>
+      <p>
+        Vous avez acheté vos pneus en ligne ? Apportez-les au garage : nous les montons et les équilibrons
+        sur votre véhicule. Appelez avant de venir pour convenir d'un créneau et confirmer le tarif.
+      </p>
+    </div>
+  </section>
+
+  <section id="tarifs" class="block alt" aria-labelledby="tarifs-title">
+    <div class="container">
+      <h2 id="tarifs-title" class="underline">Tarifs montage et prestations pneus</h2>
+      <p class="muted">
+        Prix TTC, à confirmer par téléphone selon le véhicule. Lorsque la mention « / roue » figure, le
+        prix s'entend par roue.
+      </p>
+      <div class="tables">
+        <PriceTable title="Montage & équilibrage" prices={tyreFitting} labelHeader="Taille de jante" />
+        <PriceTable title="Autres prestations" prices={otherServices} />
+      </div>
+    </div>
+  </section>
+
+  <section class="block cta" aria-labelledby="cta-title">
+    <div class="container narrow">
+      <h2 id="cta-title" class="underline">Réservation uniquement par téléphone</h2>
+      <p>
+        Pas de prise de rendez-vous en ligne : appelez le garage pour réserver votre montage ou demander un
+        prix.
+      </p>
+      <CallButton label={`Appeler le ${garage.phone.display}`} />
+      <p class="crosslink">
+        Besoin d'une vidange, d'une révision ou de freins ?{' '}
+        <a href={sitePath('/entretien/')}>Découvrez nos prestations d'entretien automobile</a>.
+      </p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .intro {
+    padding-block: clamp(2.5rem, 7vw, 4.5rem) clamp(2rem, 5vw, 3rem);
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .kicker {
+    color: var(--muted);
+    margin-bottom: 0.75rem;
+  }
+
+  .lead {
+    max-width: 60ch;
+    font-size: 1.125rem;
+    color: var(--text);
+  }
+
+  .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+
+  .anchors ul {
+    list-style: none;
+    margin: 1.75rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .anchors a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    text-decoration: none;
+    transition: background-color 0.15s;
+  }
+
+  .anchors a:hover {
+    background: var(--surface-2);
+  }
+
+  .block {
+    padding-block: clamp(2.5rem, 7vw, 4.5rem);
+  }
+
+  .block[id] {
+    scroll-margin-top: 5rem;
+  }
+
+  .alt {
+    background: var(--surface);
+    border-block: 1px solid var(--border);
+  }
+
+  /* Même bord gauche que le titre de la page : seule la longueur des lignes est limitée. */
+  .narrow {
+    max-width: var(--max);
+  }
+
+  .block p {
+    max-width: 65ch;
+  }
+
+  .muted {
+    color: var(--muted);
+  }
+
+  .note a,
+  .crosslink a {
+    font-weight: 600;
+    color: var(--text);
+    text-decoration-color: var(--muted);
+    text-underline-offset: 3px;
+  }
+
+  .note a {
+    white-space: nowrap;
+  }
+
+  .actions {
+    margin-top: 1.25rem;
+  }
+
+  .tables {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+  }
+
+  @media (min-width: 768px) {
+    .tables {
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
+    }
+  }
+
+  .cta {
+    text-align: left;
+  }
+
+  .crosslink {
+    margin-top: 1.5rem;
+    color: var(--muted);
+  }
+</style>

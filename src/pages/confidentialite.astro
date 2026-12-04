@@ -1,0 +1,81 @@
+---
+// Politique de confidentialité. À mettre à jour AVANT d'activer CookieBanner
+// (Google Ads / Analytics) : finalités, durée de conservation, destinataires, transferts.
+import Base from '../layouts/Base.astro';
+import { garage } from '../data/garage';
+import { sitePath } from '../utils/site-path';
+---
+
+<Base
+  title="Confidentialité et cookies | Garage RNP"
+  description="Le site du Garage RNP ne dépose aucun cookie et n’utilise aucun outil de mesure d’audience. Hébergement, journaux techniques et vos droits RGPD."
+  breadcrumb={[{ name: 'Confidentialité', path: '/confidentialite/' }]}
+  noindex
+>
+  <article class="section">
+    <div class="container prose">
+      <h1>Confidentialité et cookies</h1>
+      <p class="lead">En bref : ce site ne vous suit pas.</p>
+
+      <h2>Cookies et traceurs</h2>
+      <p>
+        Ce site ne dépose aucun cookie et n’utilise aucun traceur : pas d’outil de mesure d’audience, pas de
+        publicité, pas de bouton de réseau social. C’est pourquoi aucun bandeau de consentement ne s’affiche.
+      </p>
+      <p>
+        Les polices de caractères sont hébergées sur notre propre site : aucun appel n’est fait à un service tiers
+        (Google Fonts ou autre) pendant votre visite. Le plan d’accès n’est pas une carte Google Maps intégrée :
+        les liens « Itinéraire » et « Voir sur Google Maps » ne vous envoient vers Google que si vous cliquez dessus.
+      </p>
+
+      <h2>Données collectées</h2>
+      <p>
+        Le site ne comporte aucun formulaire et ne collecte aucune donnée personnelle. La prise de rendez-vous se
+        fait uniquement par téléphone.
+      </p>
+
+      <h2>Hébergement et journaux techniques</h2>
+      <p>
+        Le site de démonstration est hébergé par GitHub Pages, un service de GitHub, Inc. GitHub peut traiter
+        des données techniques de connexion (adresse IP, date, page demandée, navigateur) pour fournir et
+        sécuriser le service. Pour en savoir plus, consultez la
+        <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">déclaration de confidentialité de GitHub</a>.
+      </p>
+
+      <h2>Vos droits</h2>
+      <p>
+        Conformément au RGPD et à la loi « Informatique et Libertés », vous disposez d’un droit d’accès, de
+        rectification, d’effacement, d’opposition et de limitation sur vos données. Pour les exercer, contactez
+        le garage par téléphone au <a href={garage.phone.href}>{garage.phone.display}</a> ou par courrier :
+        {garage.name}, {garage.address.oneLine}.
+      </p>
+      <p>
+        Vous pouvez aussi adresser une réclamation à la CNIL :
+        <a href="https://www.cnil.fr/fr/plaintes" rel="noopener">www.cnil.fr/fr/plaintes</a>.
+      </p>
+
+      <p class="muted">Voir aussi les <a href={sitePath('/mentions-legales/')}>mentions légales</a>.</p>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .prose {
+    max-width: 760px;
+  }
+  .lead {
+    font-size: 1.2rem;
+    font-weight: 600;
+  }
+  h2 {
+    font-size: 1.4rem;
+    margin-top: 2.5rem;
+  }
+  a {
+    text-decoration: underline;
+  }
+  .muted {
+    color: var(--muted);
+    margin-top: 2.5rem;
+  }
+</style>

@@ -1,0 +1,74 @@
+---
+// Tableau des horaires d'ouverture, généré depuis `hours` (src/data/garage.ts).
+// Volontairement statique : pas d'indication « ouvert maintenant » (site 100 % statique, l'info serait fausse en cache).
+import { hours } from '../data/garage';
+
+interface Props {
+  /** id posé sur le <table> (ex. ancre `#horaires`). */
+  id?: string;
+  /** Légende du tableau ; masquée visuellement si `hideCaption`. */
+  caption?: string;
+  hideCaption?: boolean;
+  class?: string;
+}
+const { id, caption = 'Horaires d’ouverture', hideCaption = false, class: className } = Astro.props;
+
+const fmt = (t: string) => {
+  const [h, m] = t.split(':');
+  return m === '00' ? `${Number(h)}h` : `${Number(h)}h${m}`;
+};
+const rows = hours.map((d) => ({
+  label: d.label,
+  closed: d.slots.length === 0,
+  text: d.slots.length === 0 ? 'Fermé' : d.slots.map(([o, c]) => `${fmt(o)}–${fmt(c)}`).join(', '),
+}));
+---
+
+<table id={id} class:list={['hours', className]}>
+  <caption class:list={{ 'visually-hidden': hideCaption }}>{caption}</caption>
+  <tbody>
+    {
+      rows.map((r) => (
+        <tr class:list={{ closed: r.closed }}>
+          <th scope="row">{r.label}</th>
+          <td>{r.text}</td>
+        </tr>
+      ))
+    }
+  </tbody>
+</table>
+
+<style>
+  .hours {
+    width: 100%;
+    max-width: 420px;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
+  caption {
+    text-align: left;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 800;
+    font-size: 1.15rem;
+    padding-bottom: 0.5rem;
+  }
+  th,
+  td {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    font-weight: 600;
+    padding-right: 1rem;
+    white-space: nowrap;
+  }
+  td {
+    color: var(--text);
+  }
+  .closed td {
+    color: var(--muted);
+  }
+</style>

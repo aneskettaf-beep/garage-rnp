@@ -1,0 +1,160 @@
+---
+import Base from '../layouts/Base.astro';
+import CallButton from '../components/CallButton.astro';
+import HoursTable from '../components/HoursTable.astro';
+import MapBlock from '../components/MapBlock.astro';
+import Icon from '../components/Icon.astro';
+import { garage } from '../data/garage';
+import { sitePath } from '../utils/site-path';
+
+const title = 'Contact et accès — Garage RNP, pneus à Annecy Meythet';
+const description =
+  'Garage RNP, 2 av. du Pont de Tasset à Annecy (Meythet) : téléphone, horaires du lundi au samedi et itinéraire. Réservation uniquement par téléphone.';
+---
+
+<Base title={title} description={description} breadcrumb={[{ name: 'Contact', path: '/contact/' }]}>
+  <section class="section intro" aria-labelledby="contact-title">
+    <div class="container">
+      <nav aria-label="Fil d’Ariane" class="crumbs">
+        <ol>
+          <li><a href={sitePath('/')}>Accueil</a></li>
+          <li aria-current="page">Contact</li>
+        </ol>
+      </nav>
+      <div class="split">
+        <div>
+          <h1 id="contact-title">Contact et accès <span class="accent">au garage</span></h1>
+          <p class="lead">
+            Pneus neufs et d’occasion, montage et entretien, à Annecy, secteur Meythet, près du Pont de Tasset.
+          </p>
+
+          <div class="call-card">
+            <p class="label">Réservation uniquement par téléphone</p>
+            <a class="phone" href={garage.phone.href} aria-label={`Appeler le garage au ${garage.phone.display}`}>
+              <Icon name="phone" />
+              <span>{garage.phone.display}</span>
+            </a>
+            <CallButton />
+            <p class="hint">Appelez aux heures d’ouverture pour un rendez-vous, un devis ou la disponibilité d’un pneu.</p>
+          </div>
+        </div>
+
+        <section class="hours-panel" aria-labelledby="hours-title">
+          <h2 id="hours-title" class="underline">Horaires</h2>
+          <HoursTable id="horaires" caption="Horaires d’ouverture du Garage RNP" hideCaption />
+          <p class="small">Horaires identiques à notre fiche Google</p>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <section class="section access">
+    <div class="container">
+      <MapBlock heading="Itinéraire jusqu’au garage" note="Secteur Meythet, près du Pont de Tasset." />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .intro {
+    padding-bottom: 0;
+  }
+  .crumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.5rem;
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1rem;
+    color: var(--muted);
+  }
+  .crumbs li + li::before {
+    content: '/';
+    margin-right: 0.5rem;
+  }
+  .crumbs a,
+  .crumbs li[aria-current] {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
+  }
+  .split {
+    display: grid;
+    gap: 2.5rem;
+  }
+  .lead {
+    font-size: 1.125rem;
+    color: var(--muted);
+    max-width: 60ch;
+  }
+  .call-card {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    max-width: 560px;
+  }
+  .label {
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+  }
+  .phone {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: var(--tap);
+    margin-bottom: 1rem;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 900;
+    font-size: clamp(2rem, 9vw, 2.75rem);
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .phone :global(svg) {
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+  .phone:hover {
+    color: var(--red-hover);
+  }
+  .call-card :global(.btn) {
+    width: 100%;
+  }
+  .hint {
+    margin: 1rem 0 0;
+    color: var(--muted);
+  }
+  .hours-panel {
+    padding: 1.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  .hours-panel :global(.hours) {
+    max-width: none;
+  }
+  .small {
+    margin: 1rem 0 0;
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+  #horaires {
+    scroll-margin-top: 90px;
+  }
+  @media (min-width: 761px) {
+    .call-card :global(.btn) {
+      width: auto;
+    }
+  }
+  @media (min-width: 1000px) {
+    .split {
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      align-items: center;
+      gap: 4rem;
+    }
+  }
+</style>

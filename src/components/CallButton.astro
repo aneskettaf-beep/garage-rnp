@@ -1,0 +1,21 @@
+---
+import Icon from './Icon.astro';
+import { garage } from '../data/garage';
+
+interface Props {
+  variant?: 'primary' | 'compact';
+  label?: string;
+  class?: string;
+}
+const { variant = 'primary', label, class: className } = Astro.props;
+const text = label ?? (variant === 'compact' ? garage.phone.display : 'Appeler le garage');
+---
+
+<a
+  class:list={['btn', 'btn-primary', className]}
+  href={garage.phone.href}
+  aria-label={`Appeler le garage au ${garage.phone.display}`}
+>
+  <Icon name="phone" />
+  <span>{text}</span>
+</a>

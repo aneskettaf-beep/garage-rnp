@@ -1,0 +1,42 @@
+---
+// Logo vectoriel du Garage RNP (src/assets/logo.svg, généré par
+// scripts/build-identity.mjs). Rendu inline pour éviter une requête.
+import logoRaw from '../assets/logo.svg?raw';
+
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+
+// Retire width/height fixes et ajoute l'accessibilité sur la balise <svg>.
+// Seule la balise racine est modifiée : les width/height du masque doivent rester.
+const svg = logoRaw.replace(/<svg\b[^>]*>/, (tag) =>
+  tag
+    .replace(/\s(width|height)="[^"]*"/g, '')
+    .replace(
+      '<svg ',
+      '<svg role="img" aria-label="Garage RNP" focusable="false" preserveAspectRatio="xMinYMid meet" ',
+    ),
+);
+---
+
+<span class:list={['logo', className]} set:html={svg} />
+
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    line-height: 0;
+  }
+  .logo :global(svg) {
+    display: block;
+    height: 44px;
+    width: auto;
+    max-width: none;
+  }
+  @media (max-width: 760px) {
+    .logo :global(svg) {
+      height: 36px;
+    }
+  }
+</style>

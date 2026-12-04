@@ -1,0 +1,98 @@
+---
+// Tableau de prix inspiré de la grille du client : titre, lignes sombres, prix à droite.
+import { formatPrice, type Price } from '../data/garage';
+
+interface Props {
+  title: string;
+  prices: Price[];
+  /** Libellé de la colonne des prestations (lu par les lecteurs d'écran). */
+  labelHeader?: string;
+  class?: string;
+}
+const { title, prices, labelHeader = 'Prestation', class: className } = Astro.props;
+---
+
+<table class:list={['price-table', className]}>
+  <caption>{title}</caption>
+  <thead>
+    <tr>
+      <th scope="col"><span class="visually-hidden">{labelHeader}</span></th>
+      <th scope="col"><span class="visually-hidden">Prix TTC</span></th>
+    </tr>
+  </thead>
+  <tbody>
+    {
+      prices.map((p) => (
+        <tr>
+          <th scope="row">{p.label}</th>
+          <td>{formatPrice(p)}</td>
+        </tr>
+      ))
+    }
+  </tbody>
+</table>
+
+<style>
+  .price-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  caption {
+    caption-side: top;
+    text-align: left;
+    padding: 1rem;
+    background: var(--surface-2);
+    color: var(--text);
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 800;
+    font-size: 1.125rem;
+    border: 1px solid var(--border);
+    border-bottom: 0;
+    border-radius: var(--radius) var(--radius) 0 0;
+  }
+
+  /* En-têtes de colonnes présents pour l'accessibilité, sans hauteur visible. */
+  thead th {
+    padding: 0;
+    height: 0;
+    border: 0;
+  }
+
+  tbody th,
+  tbody td {
+    padding: 0.75rem 1rem;
+    border-top: 1px solid var(--border);
+    vertical-align: middle;
+  }
+
+  tbody tr:first-child th,
+  tbody tr:first-child td {
+    border-top: 0;
+  }
+
+  tbody th {
+    text-align: left;
+    font-weight: 400;
+  }
+
+  tbody td {
+    text-align: right;
+    white-space: nowrap;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (max-width: 400px) {
+    tbody th,
+    tbody td {
+      padding-inline: 0.75rem;
+    }
+  }
+</style>

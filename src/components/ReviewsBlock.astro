@@ -1,0 +1,134 @@
+---
+// Note Google affichée avec lien vers la fiche. Aucun avis inventé, pas de balisage AggregateRating.
+import Icon from './Icon.astro';
+import { garage } from '../data/garage';
+
+const { rating: value, count, checkedOn, featured } = garage.reviews;
+const rating = value.toLocaleString('fr-FR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const fill = `${Math.max(0, Math.min(5, value)) * 20}%`;
+const checkedDate = new Date(`${checkedOn}T12:00:00`);
+const checked = checkedDate
+  .toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })
+  .replace(/^1 /, '1er ');
+---
+
+<section class="reviews" aria-labelledby="reviews-title">
+  <h2 id="reviews-title" class="underline">Avis clients</h2>
+  <div class="score">
+    <p class="value"><span>{rating}</span><span class="out">/5</span></p>
+    <div>
+      <div class="stars" role="img" aria-label={`Note de ${rating} sur 5`} style={`--fill: ${fill}`}>
+        <span class="row base" aria-hidden="true">
+          {[0, 1, 2, 3, 4].map(() => <Icon name="star" />)}
+        </span>
+        <span class="row top" aria-hidden="true">
+          {[0, 1, 2, 3, 4].map(() => <Icon name="star" />)}
+        </span>
+      </div>
+      <p class="count">{count} avis sur Google</p>
+    </div>
+  </div>
+  {
+    featured && (
+      <figure class="quote">
+        <blockquote>
+          <p>« {featured.text} »</p>
+        </blockquote>
+        <figcaption>
+          {featured.author} · {featured.rating} étoiles sur Google · {featured.visited}
+        </figcaption>
+      </figure>
+    )
+  }
+  <p class="text">
+    Retrouvez les {count} avis de nos clients sur notre fiche Google.
+  </p>
+  <a class="btn btn-outline" href={garage.links.googleMaps} target="_blank" rel="noopener">
+    <span>Lire les avis sur Google</span>
+    <Icon name="external" />
+    <span class="visually-hidden">(nouvel onglet)</span>
+  </a>
+  <p class="checked">Note relevée le {checked}</p>
+</section>
+
+<style>
+  .reviews {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    height: 100%;
+    padding: clamp(1.5rem, 4vw, 2.25rem);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  .score {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 1rem;
+  }
+  .value {
+    margin: 0;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 900;
+    font-size: clamp(3rem, 8vw, 4rem);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .out {
+    font-size: 0.45em;
+    color: var(--muted);
+    margin-left: 0.1em;
+  }
+  .stars {
+    position: relative;
+    width: max-content;
+  }
+  .row {
+    display: flex;
+    gap: 2px;
+  }
+  .base {
+    color: var(--border);
+  }
+  .top {
+    position: absolute;
+    inset: 0;
+    color: var(--text);
+    clip-path: inset(0 calc(100% - var(--fill)) 0 0);
+  }
+  .count {
+    margin: 0.25rem 0 0;
+    font-weight: 600;
+  }
+  .quote {
+    margin: 0.5rem 0 1.5rem;
+    padding-left: 1rem;
+    border-left: 2px solid var(--border);
+  }
+  .quote blockquote {
+    margin: 0;
+  }
+  .quote p {
+    margin: 0 0 0.5rem;
+    font-size: 1.125rem;
+    line-height: 1.5;
+    max-width: 40ch;
+  }
+  .quote figcaption {
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+  .text {
+    color: var(--muted);
+    max-width: 40ch;
+  }
+  .checked {
+    margin: auto 0 0;
+    padding-top: 1.5rem;
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+</style>

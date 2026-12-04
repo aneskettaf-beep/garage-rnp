@@ -1,0 +1,120 @@
+---
+// Mentions légales (art. 6-III de la loi n° 2004-575 du 21 juin 2004, LCEN).
+// Infos fournies par le client le 2026-12-02 (source : src/data/garage.ts, garage.legal).
+import Base from '../layouts/Base.astro';
+import { garage } from '../data/garage';
+import { sitePath } from '../utils/site-path';
+
+const { legal } = garage;
+---
+
+<Base
+  title="Mentions légales | Garage RNP"
+  description="Mentions légales du site garage-rnp.fr : éditeur, directeur de la publication, hébergeur et propriété intellectuelle du Garage RNP à Annecy."
+  breadcrumb={[{ name: 'Mentions légales', path: '/mentions-legales/' }]}
+  noindex
+>
+  <article class="section">
+    <div class="container prose">
+      <h1>Mentions légales</h1>
+
+      <h2>Éditeur du site</h2>
+      <dl>
+        <dt>Nom commercial</dt>
+        <dd>{garage.name}</dd>
+        <dt>Exploitant</dt>
+        <dd>{legal.owner} (EI)</dd>
+        <dt>Forme juridique</dt>
+        <dd>{legal.form}</dd>
+        <dt>Siège social</dt>
+        <dd>{garage.address.oneLine}</dd>
+        <dt>SIREN</dt>
+        <dd>{legal.siren}</dd>
+        <dt>SIRET</dt>
+        <dd>{legal.siret}</dd>
+        <dt>N° TVA intracommunautaire</dt>
+        <dd>{legal.vat}</dd>
+        <dt>Téléphone</dt>
+        <dd><a href={garage.phone.href}>{garage.phone.display}</a></dd>
+        <dt>Directeur de la publication</dt>
+        <dd>{legal.owner}</dd>
+      </dl>
+
+      <h2>Hébergeur</h2>
+      <p>
+        GitHub Pages, service d’hébergement fourni par GitHub, Inc.<br />
+        88 Colin P. Kelly Jr. St., San Francisco, CA 94107, États-Unis<br />
+        <a href="https://github.com/" rel="noopener">github.com</a>
+      </p>
+
+      <h2>Propriété intellectuelle</h2>
+      <p>
+        L’ensemble du contenu de ce site (textes, photographies, logo, mise en page) est la propriété de
+        l’éditeur, sauf mention contraire. Toute reproduction, représentation ou diffusion, totale ou partielle,
+        sans autorisation écrite préalable est interdite.
+      </p>
+      <p>
+        Les marques de pneumatiques et de constructeurs éventuellement citées appartiennent à leurs propriétaires
+        respectifs.
+      </p>
+
+      <h2>Crédits</h2>
+      <ul>
+        <li>Photographies du garage : {garage.name}.</li>
+        <li>Visuels d’illustration des services : images décoratives, ne représentant pas le garage.</li>
+        <li>Conception et réalisation du site : {legal.owner}</li>
+      </ul>
+
+      <h2>Données personnelles</h2>
+      <p>
+        Ce site ne dépose aucun cookie et ne collecte aucune donnée par formulaire. Voir la
+        <a href={sitePath('/confidentialite/')}>politique de confidentialité</a>.
+      </p>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .prose {
+    max-width: 760px;
+  }
+  h2 {
+    font-size: 1.4rem;
+    margin-top: 2.5rem;
+  }
+  dl {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.15rem 1.5rem;
+    margin: 0;
+  }
+  dt {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin-top: 0.75rem;
+  }
+  dd {
+    margin: 0;
+  }
+  a {
+    text-decoration: underline;
+    display: inline-block;
+    min-height: var(--tap);
+    line-height: var(--tap);
+  }
+  ul {
+    padding-left: 1.25rem;
+  }
+  li {
+    margin-bottom: 0.4rem;
+  }
+  @media (min-width: 761px) {
+    dl {
+      grid-template-columns: 16rem 1fr;
+    }
+    dt,
+    dd {
+      margin-top: 0.75rem;
+    }
+  }
+</style>
