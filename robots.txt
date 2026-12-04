@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://aneskettaf-beep.github.io/garage-rnp/sitemap-index.xml
