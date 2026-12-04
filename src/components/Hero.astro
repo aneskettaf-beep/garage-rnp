@@ -37,7 +37,7 @@ const leboncoin = garage.links.leboncoin;
         Pneus achetés en ligne acceptés.
       </p>
       <div class="actions">
-        <CallButton label="Appeler le garage" />
+        <CallButton label="Appeler le garage" class="hero-call" />
         {
           leboncoin && (
             <a class="btn btn-outline" href={leboncoin} target="_blank" rel="noopener">
@@ -111,6 +111,20 @@ const leboncoin = garage.links.leboncoin;
   .actions :global(.btn) {
     flex: 1 1 15rem;
     max-width: 100%;
+  }
+
+  @media (max-width: 760px) {
+    .actions :global(.hero-call) {
+      flex: 0 0 auto;
+      min-height: 48px;
+      padding: 0.65rem 1.1rem;
+      border: 1px solid rgba(225, 6, 0, 0.45);
+      background: rgba(196, 5, 0, 0.2);
+    }
+    .actions :global(.hero-call:hover) {
+      border-color: rgba(225, 6, 0, 0.75);
+      background: rgba(196, 5, 0, 0.32);
+    }
   }
 
   @media (min-width: 600px) {
