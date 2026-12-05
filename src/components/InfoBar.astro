@@ -1,5 +1,5 @@
 ---
-// Bandeau d'infos : note Google (affichée, jamais balisée en AggregateRating), téléphone, horaires.
+// Bandeau sous le hero : note Google (affichée, jamais balisée en AggregateRating) et secteur.
 import Icon from './Icon.astro';
 import { garage } from '../data/garage';
 
@@ -7,89 +7,126 @@ const rating = garage.reviews.rating.toLocaleString('fr-FR', {
   minimumFractionDigits: 1,
   maximumFractionDigits: 1,
 });
+const fill = `${Math.max(0, Math.min(5, garage.reviews.rating)) * 20}%`;
 ---
 
-<div class="infobar-wrap container">
-  <ul class="infobar" aria-label="Infos pratiques">
+<div class="infobar">
+  <ul class="container" aria-label="Infos pratiques">
     <li>
       <a href={garage.links.googleMaps} target="_blank" rel="noopener">
-        <Icon name="star" />
-        <span><strong>{rating}/5</strong> · {garage.reviews.count} avis Google</span>
+        <span class="stars" role="img" aria-label={`Note de ${rating} sur 5`} style={`--fill: ${fill}`}>
+          <span class="row base" aria-hidden="true">{[0, 1, 2, 3, 4].map(() => <Icon name="star" size={16} />)}</span>
+          <span class="row top" aria-hidden="true">{[0, 1, 2, 3, 4].map(() => <Icon name="star" size={16} />)}</span>
+        </span>
+        <span><strong>{rating}/5</strong> · {garage.reviews.count} avis<span class="hide-xs"> Google</span></span>
         <span class="visually-hidden">(nouvel onglet)</span>
       </a>
     </li>
     <li>
-      <a href={garage.phone.href} aria-label={`Appeler le garage au ${garage.phone.display}`}>
-        <Icon name="phone" />
-        <strong>{garage.phone.display}</strong>
+      <a href={garage.links.directions} target="_blank" rel="noopener">
+        <Icon name="pin" />
+        <span>Annecy<span class="hide-xs"> · Pont de Tasset</span></span>
+        <span class="visually-hidden">(itinéraire Google Maps, nouvel onglet)</span>
       </a>
     </li>
-    <li>
+    <li class="hide-sm">
       <a href="#footer-hours">
         <Icon name="clock" />
-        <span>Lun–Sam · <span class="more">voir les horaires</span></span>
+        <span>Lun–Sam · voir les horaires</span>
       </a>
     </li>
   </ul>
 </div>
 
 <style>
-  .infobar-wrap {
-    position: relative;
-    z-index: 2;
-  }
   .infobar {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
+    position: relative;
+    background: linear-gradient(90deg, #15161a, #1d1f24 60%, #15161a);
+    border-block: 1px solid var(--border);
   }
-  li + li {
-    border-top: 1px solid var(--border);
+  .infobar::after {
+    content: '';
+    position: absolute;
+    right: var(--gutter);
+    bottom: -1px;
+    width: 40%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--red));
+  }
+  ul {
+    list-style: none;
+    margin-block: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 1.5rem;
   }
   a {
     display: flex;
     align-items: center;
-    justify-content: center;
     gap: 0.5rem;
     min-height: 52px;
-    padding: 0.5rem 1rem;
     text-decoration: none;
+    font-size: 0.98rem;
   }
   a:hover strong,
-  a:hover .more {
-    color: var(--red-hover);
+  a:hover span {
+    color: #fff;
   }
-  a :global(svg) {
+  a > :global(svg) {
+    color: var(--red);
     flex-shrink: 0;
-    color: var(--muted);
   }
   strong {
     font-variant-numeric: tabular-nums;
   }
-  .more {
-    text-decoration: underline;
-    text-underline-offset: 3px;
+  .stars {
+    position: relative;
+    display: inline-block;
+  }
+  .row {
+    display: flex;
+    gap: 1px;
+  }
+  .base {
+    color: #3f3f46;
+  }
+  .top {
+    position: absolute;
+    inset: 0;
+    color: var(--yellow);
+    clip-path: inset(0 calc(100% - var(--fill)) 0 0);
   }
 
-  @media (min-width: 900px) {
-    .infobar {
-      grid-template-columns: repeat(3, 1fr);
-    }
-    li + li {
-      border-top: 0;
-      border-left: 1px solid var(--border);
+  @media (max-width: 560px) {
+    ul {
+      justify-content: space-between;
+      gap: 0 0.75rem;
     }
     a {
-      min-height: 56px;
+      font-size: 0.9rem;
+      gap: 0.4rem;
+    }
+    .hide-sm {
+      display: none;
+    }
+    ul {
+      flex-wrap: nowrap;
+    }
+  }
+  @media (max-width: 420px) {
+    .hide-xs {
+      display: none;
     }
   }
   @media (min-width: 900px) {
-    .infobar-wrap {
-      margin-top: -2.5rem;
+    ul {
+      justify-content: flex-start;
+      gap: 0 2.5rem;
+    }
+    li + li {
+      padding-left: 2.5rem;
+      border-left: 1px solid var(--border);
     }
   }
 </style>

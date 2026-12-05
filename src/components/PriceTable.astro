@@ -10,10 +10,15 @@ interface Props {
   class?: string;
 }
 const { title, prices, labelHeader = 'Prestation', class: className } = Astro.props;
+
+// Si toutes les lignes ont la même unité (ex. « roue »), elle est dite une fois dans le titre
+// (« Montage & équilibrage · par roue ») au lieu d'être répétée sur chaque prix.
+const sharedUnit = prices.length > 0 && prices.every((p) => p.unit && p.unit === prices[0].unit) ? prices[0].unit : undefined;
+const priceText = (p: Price) => formatPrice(sharedUnit ? { ...p, unit: undefined } : p);
 ---
 
 <table class:list={['price-table', className]}>
-  <caption>{title}</caption>
+  <caption>{title}{sharedUnit && <span class="unit"> · par {sharedUnit}</span>}</caption>
   <thead>
     <tr>
       <th scope="col"><span class="visually-hidden">{labelHeader}</span></th>
@@ -25,7 +30,7 @@ const { title, prices, labelHeader = 'Prestation', class: className } = Astro.pr
       prices.map((p) => (
         <tr>
           <th scope="row">{p.label}</th>
-          <td>{formatPrice(p)}</td>
+          <td>{priceText(p)}</td>
         </tr>
       ))
     }
@@ -56,6 +61,11 @@ const { title, prices, labelHeader = 'Prestation', class: className } = Astro.pr
     border: 1px solid var(--border);
     border-bottom: 0;
     border-radius: var(--radius) var(--radius) 0 0;
+  }
+
+  .unit {
+    color: var(--red-hover);
+    white-space: nowrap;
   }
 
   /* En-têtes de colonnes présents pour l'accessibilité, sans hauteur visible. */

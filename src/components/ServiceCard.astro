@@ -1,96 +1,158 @@
 ---
-// Carte de service entièrement cliquable (un seul lien). Le visuel est passé dans le slot.
+// Carte photo entièrement cliquable (un seul lien) : photo plein cadre, titre « / Titre → » en bas.
+import Icon from './Icon.astro';
 import { sitePath } from '../utils/site-path';
 
 interface Props {
   title: string;
   href: string;
   text: string;
-  /** Carte mise en avant : plus grande, photo sur toute la carte, texte en bas. */
+  /** Carte mise en avant (activité principale) : plus haute, titre plus grand, badge. */
   featured?: boolean;
+  /** Petit bandeau rouge en haut à gauche de la carte. */
+  badge?: string;
 }
-const { title, href, text, featured = false } = Astro.props;
+const { title, href, text, featured = false, badge } = Astro.props;
 ---
 
 <a class:list={['card', { featured }]} href={sitePath(href)}>
+  {badge && <span class="badge">{badge}</span>}
   <div class="visual" aria-hidden="true">
     <slot />
   </div>
   <div class="body">
-    <h3>{title}</h3>
+    <h3><span class="bar" aria-hidden="true"></span>{title}</h3>
     <p>{text}</p>
   </div>
+  <span class="go" aria-hidden="true"><Icon name="arrow" size={22} /></span>
 </a>
 
 <style>
   .card {
     position: relative;
     display: flex;
-    align-items: center;
-    min-height: 160px;
+    align-items: flex-end;
+    min-height: 210px;
     overflow: hidden;
     isolation: isolate;
-    background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow);
     text-decoration: none;
-    color: var(--text);
-    transition: border-color 0.15s;
+    color: #fff;
+    transition: border-color 0.2s, transform 0.2s;
   }
   .card:hover {
     border-color: var(--red);
   }
-  .card:hover h3 {
-    color: var(--red-hover);
+  .card:active {
+    transform: scale(0.985);
   }
 
   .visual {
     position: absolute;
+    inset: 0;
     z-index: -1;
-    inset: 0 0 0 auto;
-    width: 58%;
-    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 45%);
-    mask-image: linear-gradient(to right, transparent 0%, #000 45%);
   }
-  .visual > :global(*) {
-    width: 100%;
-    height: 100%;
+  .visual::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(10, 11, 13, 0) 25%, rgba(10, 11, 13, 0.6) 55%, rgba(10, 11, 13, 0.95) 100%);
   }
-  .visual :global(img) {
+  .visual :global(img),
+  .visual :global(picture) {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+  .card:hover .visual :global(img) {
+    transform: scale(1.05);
   }
 
   .body {
-    position: relative;
-    padding: 1.5rem;
-    max-width: 62%;
-  }
-  .featured {
-    align-items: flex-end;
-    min-height: 320px;
-  }
-  .featured .visual {
-    width: 100%;
-    -webkit-mask-image: linear-gradient(to top, transparent 0%, #000 70%);
-    mask-image: linear-gradient(to top, transparent 0%, #000 70%);
-  }
-  .featured .body {
-    max-width: 36rem;
-    padding: 2rem;
-  }
-  .featured h3 {
-    font-size: clamp(1.5rem, 3vw, 2rem);
+    padding: 1.1rem 4rem 1.1rem 1.1rem;
   }
   h3 {
-    font-size: clamp(1.25rem, 2.2vw, 1.5rem);
-    margin-bottom: 0.5rem;
-    transition: color 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin: 0 0 0.25rem;
+    font-size: clamp(1.35rem, 5.5vw, 1.6rem);
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
+  }
+  .bar {
+    width: 5px;
+    height: 1em;
+    background: var(--red);
+    transform: skewX(-20deg);
+    flex-shrink: 0;
   }
   p {
     margin: 0;
-    line-height: 1.5;
-    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.4;
+    color: #d4d4d8;
+  }
+  .go {
+    position: absolute;
+    right: 1rem;
+    bottom: 1.1rem;
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--red);
+    box-shadow: var(--red-glow);
+    transition: transform 0.2s;
+  }
+  .card:hover .go {
+    transform: translateX(4px);
+  }
+
+  .badge {
+    position: absolute;
+    top: 1rem;
+    left: 0;
+    padding: 0.35rem 1.1rem 0.35rem 0.9rem;
+    background: var(--red);
+    clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 900;
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    box-shadow: var(--red-glow);
+  }
+  .featured {
+    min-height: 330px;
+    border: 2px solid var(--red);
+  }
+  .featured h3 {
+    font-size: clamp(1.8rem, 8vw, 2.6rem);
+  }
+  .featured p {
+    font-size: 1.02rem;
+    max-width: 34ch;
+  }
+  .featured .go {
+    width: 50px;
+    height: 50px;
+  }
+
+  @media (min-width: 900px) {
+    .card {
+      min-height: 260px;
+    }
+    .featured {
+      min-height: 100%;
+    }
+    .body {
+      padding: 1.5rem 4.5rem 1.5rem 1.5rem;
+    }
   }
 </style>

@@ -228,3 +228,72 @@ p {
     animation: none !important;
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* Habillage « atelier » : rouge, obliques, photos (refonte 2026-12).  */
+/* ------------------------------------------------------------------ */
+
+:root {
+  --yellow: #fbbf24;
+  --red-glow: 0 10px 30px -8px rgba(225, 6, 0, 0.65);
+  --shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.8);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #e10600 0%, #b30400 100%);
+  box-shadow: var(--red-glow);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #ff1f17 0%, #c40500 100%);
+}
+
+/* Bandeau oblique rouge « // TEXTE » (kicker de section). */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 1rem;
+  padding: 0.35rem 1.1rem 0.35rem 0.75rem;
+  background: linear-gradient(90deg, rgba(225, 6, 0, 0.9), rgba(225, 6, 0, 0.15));
+  clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 900;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.tag::before {
+  content: '';
+  width: 14px;
+  height: 14px;
+  background: repeating-linear-gradient(115deg, #fff 0 3px, transparent 3px 6px);
+  flex-shrink: 0;
+}
+
+/* Titre de section avec barre oblique rouge devant. */
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.section-title::before {
+  content: '';
+  width: 6px;
+  height: 0.9em;
+  background: var(--red);
+  transform: skewX(-20deg);
+  flex-shrink: 0;
+}
+
+/* Fond texturé discret (lignes obliques) pour casser les aplats noirs. */
+.bg-stripes {
+  background:
+    repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.018) 0 2px, transparent 2px 14px),
+    linear-gradient(180deg, #121316, var(--bg));
+}
+

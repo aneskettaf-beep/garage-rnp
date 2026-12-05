@@ -3,8 +3,13 @@ import Base from '../layouts/Base.astro';
 import CallButton from '../components/CallButton.astro';
 import Icon from '../components/Icon.astro';
 import PriceTable from '../components/PriceTable.astro';
+import PageHero from '../components/PageHero.astro';
+import { Picture } from 'astro:assets';
 import { garage, tyreFitting, otherServices, formatPrice, type Price } from '../data/garage';
 import { sitePath } from '../utils/site-path';
+import heroPhoto from '../assets/photos/hero-atelier.jpg';
+import pneuNeuf from '../assets/photos/pneu-neuf.jpg';
+import rayonnage from '../assets/photos/rayonnage-pneus.webp';
 
 const minFitting = Math.min(...tyreFitting.map((p) => p.price));
 const minLabel = formatPrice({ label: '', price: minFitting, unit: 'roue' });
@@ -57,48 +62,44 @@ const jsonLd = [
 ];
 
 const anchors = [
-  { href: '#neufs', label: 'Pneus neufs' },
   { href: '#occasion', label: "Pneus d'occasion" },
+  { href: '#neufs', label: 'Pneus neufs' },
   { href: '#en-ligne', label: 'Pneus achetés en ligne' },
   { href: '#tarifs', label: 'Tarifs' },
 ];
 ---
 
 <Base title={title} description={description} breadcrumb={[{ name: 'Pneus', path: '/pneus/' }]} jsonLd={jsonLd}>
-  <section class="intro">
-    <div class="container">
-      <p class="kicker">Garage RNP · Annecy</p>
-      <h1>Pneus neufs et d'occasion, <span class="accent">montage à Annecy</span></h1>
-      <p class="lead">
-        Vente de pneus neufs et d'occasion, montage et équilibrage, y compris pour les pneus que vous avez
-        achetés sur Internet. Le garage se trouve {garage.address.oneLine}.
-      </p>
-      <div class="cta-row">
-        <CallButton />
-        <a class="btn btn-outline" href="#tarifs">Voir les tarifs</a>
-      </div>
-      <nav class="anchors" aria-label="Sur cette page">
-        <ul>
-          {anchors.map((a) => <li><a href={a.href}>{a.label}</a></li>)}
-        </ul>
-      </nav>
+  <PageHero image={heroPhoto} tag={`Montage dès ${minLabel}`} position="15% 60%">
+    <h1>Pneus d'occasion et neufs, <span class="accent">montage à Annecy</span></h1>
+    <p class="lead">
+      Vente de pneus d'occasion et neufs, montage et équilibrage, y compris pour les pneus achetés sur
+      Internet. Le garage se trouve {garage.address.oneLine}.
+    </p>
+    <div class="cta-row">
+      <CallButton />
+      <a class="btn btn-outline" href="#tarifs">Voir les tarifs</a>
     </div>
-  </section>
+  </PageHero>
 
-  <section id="neufs" class="block" aria-labelledby="neufs-title">
-    <div class="container narrow">
-      <h2 id="neufs-title" class="underline">Pneus neufs</h2>
-      <p>
-        Nous commandons des pneus neufs pour votre voiture, votre utilitaire ou votre 4×4. Pour connaître la
-        disponibilité et le prix, appelez-nous avec la dimension inscrite sur le flanc de vos pneus actuels
-        (par exemple 205/55 R16).
-      </p>
-      <p>Le montage et l'équilibrage sont faits sur place, au garage.</p>
-    </div>
-  </section>
+  <nav class="anchors" aria-label="Sur cette page">
+    <ul class="container">
+      {anchors.map((a) => <li><a href={a.href}>{a.label}</a></li>)}
+    </ul>
+  </nav>
 
-  <section id="occasion" class="block alt" aria-labelledby="occasion-title">
-    <div class="container narrow">
+  <section id="occasion" class="block" aria-labelledby="occasion-title">
+    <div class="container feature">
+      <Picture
+        src={rayonnage}
+        formats={['avif']}
+        fallbackFormat="webp"
+        widths={[480, 680]}
+        sizes="(min-width: 900px) 480px, 100vw"
+        alt="Rayonnages remplis de pneus d'occasion dans le stock du Garage RNP"
+        class="feature-photo"
+      />
+      <div>
       <h2 id="occasion-title" class="underline">Pneus d'occasion</h2>
       <p>
         Nous vendons des pneus d'occasion contrôlés, une solution économique pour remplacer un ou plusieurs
@@ -120,6 +121,30 @@ const anchors = [
           </p>
         )
       }
+      </div>
+    </div>
+  </section>
+
+  <section id="neufs" class="block alt" aria-labelledby="neufs-title">
+    <div class="container feature reverse">
+      <Picture
+        src={pneuNeuf}
+        formats={['avif']}
+        fallbackFormat="webp"
+        widths={[480, 800]}
+        sizes="(min-width: 900px) 480px, 100vw"
+        alt="Gros plan sur la bande de roulement d'un pneu neuf"
+        class="feature-photo"
+      />
+      <div>
+      <h2 id="neufs-title" class="underline">Pneus neufs</h2>
+      <p>
+        Nous commandons des pneus neufs pour votre voiture, votre utilitaire ou votre 4×4. Pour connaître la
+        disponibilité et le prix, appelez-nous avec la dimension inscrite sur le flanc de vos pneus actuels
+        (par exemple 205/55 R16).
+      </p>
+      <p>Le montage et l'équilibrage sont faits sur place, au garage.</p>
+      </div>
     </div>
   </section>
 
@@ -137,8 +162,7 @@ const anchors = [
     <div class="container">
       <h2 id="tarifs-title" class="underline">Tarifs montage et prestations pneus</h2>
       <p class="muted">
-        Prix TTC, à confirmer par téléphone selon le véhicule. Lorsque la mention « / roue » figure, le
-        prix s'entend par roue.
+        Prix TTC, à confirmer par téléphone selon le véhicule.
       </p>
       <div class="tables">
         <PriceTable title="Montage & équilibrage" prices={tyreFitting} labelHeader="Taille de jante" />
@@ -164,23 +188,6 @@ const anchors = [
 </Base>
 
 <style>
-  .intro {
-    padding-block: clamp(2.5rem, 7vw, 4.5rem) clamp(2rem, 5vw, 3rem);
-    background: var(--bg);
-    border-bottom: 1px solid var(--border);
-  }
-
-  .kicker {
-    color: var(--muted);
-    margin-bottom: 0.75rem;
-  }
-
-  .lead {
-    max-width: 60ch;
-    font-size: 1.125rem;
-    color: var(--text);
-  }
-
   .cta-row {
     display: flex;
     flex-wrap: wrap;
@@ -188,29 +195,70 @@ const anchors = [
     margin-top: 1.5rem;
   }
 
+  @media (max-width: 599px) {
+    .cta-row :global(.btn) {
+      flex: 1 1 100%;
+    }
+  }
+
+  /* Raccourcis de page : défilement horizontal sur mobile, sans retour à la ligne. */
+  .anchors {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+
   .anchors ul {
     list-style: none;
-    margin: 1.75rem 0 0;
-    padding: 0;
+    margin-block: 0;
+    padding-block: 0.75rem;
     display: flex;
-    flex-wrap: wrap;
     gap: 0.5rem;
+    overflow-x: auto;
+    scrollbar-width: none;
   }
 
   .anchors a {
     display: inline-flex;
     align-items: center;
-    min-height: var(--tap);
-    padding: 0.5rem 1rem;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    background: var(--surface);
+    min-height: 40px;
+    padding: 0.4rem 1rem;
+    border: 1px solid #3a3d45;
+    border-radius: 999px;
+    background: var(--surface-2);
     text-decoration: none;
-    transition: background-color 0.15s;
+    white-space: nowrap;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: background-color 0.15s, border-color 0.15s;
   }
 
   .anchors a:hover {
-    background: var(--surface-2);
+    border-color: var(--red);
+  }
+
+  .feature {
+    display: grid;
+    gap: 1.5rem;
+    align-items: center;
+  }
+
+  .feature :global(.feature-photo) {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+
+  @media (min-width: 900px) {
+    .feature {
+      grid-template-columns: 480px 1fr;
+      gap: 3rem;
+    }
+    .feature.reverse > :first-child {
+      order: 2;
+    }
   }
 
   .block {
