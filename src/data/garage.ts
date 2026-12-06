@@ -18,9 +18,8 @@ export const garage = {
     country: 'FR',
     oneLine: '2 Av. du Pont de Tasset, 74960 Annecy',
   },
-  // [À COMPLÉTER] Coordonnées GPS exactes du garage (clic droit sur le point dans Google Maps).
-  // Tant que null, elles ne sont pas ajoutées aux données structurées (geo).
-  geo: null as { latitude: number; longitude: number } | null,
+  // Coordonnées GPS du garage (relevées sur Google Maps par le client le 2026-12-06).
+  geo: { latitude: 45.911892, longitude: 6.097845 } as { latitude: number; longitude: number } | null,
   // Zone desservie déclarée aux moteurs de recherche (JSON-LD areaServed) : communes déléguées
   // d'Annecy et communes voisines. [À COMPLÉTER] Valider selon la clientèle réelle.
   areaServed: [
