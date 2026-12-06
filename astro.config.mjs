@@ -7,7 +7,7 @@ const isGitHubPages = process.env.GITHUB_ACTIONS === 'true';
 export default defineConfig({
   // URL publique (balises canonical, Open Graph, sitemap). Surchargeable par la variable SITE_URL
   // dans Cloudflare Pages, par exemple tant que le nom de domaine n'est pas branché.
-  site: isGitHubPages ? 'https://aneskettaf-beep.github.io' : (process.env.SITE_URL ?? 'https://www.garage-rnp.fr'),
+  site: isGitHubPages ? 'https://aneskettaf-beep.github.io' : (process.env.SITE_URL ?? 'https://garage-rnp.com'),
   base: isGitHubPages ? '/garage-rnp' : '/',
   output: 'static',
   trailingSlash: 'always',

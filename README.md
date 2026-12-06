@@ -27,7 +27,7 @@ Réglages du projet Cloudflare Pages (Workers & Pages → Create → Pages → C
 | Variable d'environnement (facultatif) | `SITE_URL` = URL publique du site, sans `/` final |
 
 - La version de Node est lue dans `.nvmrc` (24).
-- `SITE_URL` sert aux balises canonical, Open Graph et au sitemap. Valeur par défaut : `https://www.garage-rnp.fr`.
+- `SITE_URL` sert aux balises canonical, Open Graph et au sitemap. Valeur par défaut : `https://garage-rnp.com`.
   Tant que le domaine n'est pas branché, mettre l'adresse `https://<projet>.pages.dev`.
 - En-têtes HTTP (sécurité, cache) : `public/_headers`. Page 404 : `src/pages/404.astro`.
 - Chaque push sur `main` redéploie la production. Chaque autre branche ou pull request obtient une URL de prévisualisation.

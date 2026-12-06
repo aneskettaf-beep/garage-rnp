@@ -3,8 +3,8 @@
 
 export const garage = {
   name: 'GARAGE RNP',
-  // [À COMPLÉTER] Confirmer le domaine définitif (identique à SITE_URL dans Cloudflare Pages).
-  url: 'https://www.garage-rnp.fr',
+  // Domaine du site (confirmé par le client le 2026-12-06). Garder identique à astro.config.mjs.
+  url: 'https://garage-rnp.com',
   phone: {
     display: '06 99 88 68 23',
     href: 'tel:+33699886823',

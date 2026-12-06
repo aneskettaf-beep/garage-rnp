@@ -31,7 +31,7 @@
 ## Critique
 
 ### C-1. Nom de domaine non confirmé
-- **Problème** : `canonical`, `og:url`, sitemap, robots et JSON-LD pointent tous vers `https://www.garage-rnp.fr`. Si ce domaine n'appartient pas au garage, ou n'est pas branché sur Cloudflare, Google indexe une URL qui ne répond pas.
+- **Problème** : `canonical`, `og:url`, sitemap, robots et JSON-LD pointaient tous vers `https://www.garage-rnp.fr`. **Résolu le 2026-12-06 : domaine `https://garage-rnp.com`.** Si ce domaine n'appartient pas au garage, ou n'est pas branché sur Cloudflare, Google indexe une URL qui ne répond pas.
 - **Fichiers** : `astro.config.mjs`, `src/data/garage.ts` (`url`)
 - **Correction** : confirmer le domaine → **[À COMPLÉTER : domaine définitif]**. En attendant, mettre `SITE_URL` dans les réglages Cloudflare (déjà prévu dans le code).
 - **Risque de casse** : aucun
@@ -84,7 +84,7 @@ L'occasion est l'activité principale, mais les titres commencent par « neufs �
 
 ### I-5. Doublon `*.pages.dev`
 - **Problème** : Cloudflare publie aussi le site sur `<projet>.pages.dev`. Le `canonical` limite le doublon, mais une redirection est plus propre.
-- **Correction** : hors code. Une fois le domaine branché, rediriger `pages.dev` vers le domaine (Bulk Redirects Cloudflare), et rediriger `garage-rnp.fr` vers `www.garage-rnp.fr` (ou l'inverse).
+- **Correction** : hors code. Une fois le domaine branché, rediriger `pages.dev` vers le domaine (Bulk Redirects Cloudflare), et rediriger `www.garage-rnp.com` vers `garage-rnp.com`.
 - **Risque de casse** : aucun
 
 ## Bonus
