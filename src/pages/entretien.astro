@@ -8,14 +8,14 @@ import { sitePath } from '../utils/site-path';
 import { garage, maintenanceServices } from '../data/garage';
 import atelier from '../assets/photos/atelier.webp';
 import vidange from '../assets/photos/vidange.jpg';
-import mecanicien from '../assets/photos/mecanicien.jpg';
-import mecanicienRnp from '../assets/photos/mecanicien-rnp.jpg';
+import freinage from '../assets/photos/freinage.webp';
+import entretienHero from '../assets/photos/entretien-hero.webp';
 
 // Photo de chaque prestation, dans l'ordre de maintenanceServices (Vidange, Révision, Freinage).
 const servicePhotos: Record<string, { src: ImageMetadata; alt: string }> = {
   Vidange: { src: vidange, alt: 'Vidange d’huile moteur sous une voiture placée sur un pont élévateur' },
   Révision: { src: atelier, alt: 'L’atelier du Garage RNP à Annecy : pont élévateur, pneus et outillage' },
-  Freinage: { src: mecanicien, alt: 'Mécanicien au travail sur le freinage d’une voiture, disque de frein visible' },
+  Freinage: { src: freinage, alt: 'Mécanicien qui contrôle un disque et un étrier de frein' },
 };
 
 const title = 'Vidange, plaquettes et disques à Annecy | Garage RNP';
@@ -36,7 +36,7 @@ const jsonLd = maintenanceServices.map((s) => ({
 ---
 
 <Base title={title} description={description} breadcrumb={[{ name: 'Entretien', path: '/entretien/' }]} jsonLd={jsonLd}>
-  <PageHero image={mecanicienRnp} tag="Vidange · Révision · Freinage" position="45% 50%">
+  <PageHero image={entretienHero} tag="Vidange · Révision · Freinage" position="50% 50%">
     <h1>Entretien automobile <span class="accent">à Annecy</span></h1>
     <p class="lead">
       Vidange, révision et freinage pour votre voiture, au garage du {garage.address.street} à Annecy.
