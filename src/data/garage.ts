@@ -3,6 +3,7 @@
 
 export const garage = {
   name: 'GARAGE RNP',
+  // [À COMPLÉTER] Confirmer le domaine définitif (identique à SITE_URL dans Cloudflare Pages).
   url: 'https://www.garage-rnp.fr',
   phone: {
     display: '06 99 88 68 23',
@@ -17,6 +18,23 @@ export const garage = {
     country: 'FR',
     oneLine: '2 Av. du Pont de Tasset, 74960 Annecy',
   },
+  // [À COMPLÉTER] Coordonnées GPS exactes du garage (clic droit sur le point dans Google Maps).
+  // Tant que null, elles ne sont pas ajoutées aux données structurées (geo).
+  geo: null as { latitude: number; longitude: number } | null,
+  // Zone desservie déclarée aux moteurs de recherche (JSON-LD areaServed) : communes déléguées
+  // d'Annecy et communes voisines. [À COMPLÉTER] Valider selon la clientèle réelle.
+  areaServed: [
+    'Annecy',
+    'Annecy-le-Vieux',
+    'Cran-Gevrier',
+    'Meythet',
+    'Seynod',
+    'Pringy',
+    'Epagny Metz-Tessy',
+    'Poisy',
+    'Sillingy',
+    'Haute-Savoie',
+  ],
   links: {
     googleMaps:
       'https://www.google.com/maps/search/?api=1&query=GARAGE+RNP+2+Av.+du+Pont+de+Tasset+74960+Annecy',
@@ -24,6 +42,9 @@ export const garage = {
       'https://www.google.com/maps/dir/?api=1&destination=GARAGE+RNP+2+Av.+du+Pont+de+Tasset+74960+Annecy',
     // Profil Leboncoin du garage (fourni par le client le 2026-12-06). Une partie du stock seulement y est publiée.
     leboncoin: 'https://www.leboncoin.fr/profil/b801b9e4-0b06-455c-b02d-d54dd4e00559' as string | null,
+    // [À COMPLÉTER] URL de la fiche Google Business Profile (ex. https://maps.app.goo.gl/...).
+    // Tant que null, elle n'est pas ajoutée aux données structurées (sameAs).
+    googleBusiness: null as string | null,
   },
   reviews: {
     // Mise à jour manuelle depuis la fiche Google. Affiché, jamais balisé en AggregateRating.

@@ -41,9 +41,20 @@ const perks = [
 
 const title = `Pneus d’occasion et neufs à Annecy dès ${minAmount} | Garage RNP`;
 const description = `Pneus d’occasion et neufs à Annecy (Cran-Gevrier, Seynod, Annecy-le-Vieux…). Montage dès ${minFittingLabel}, vidange, plaquettes et disques. Appelez le ${garage.phone.display}.`;
+
+// Nom du site affiché par Google dans les résultats.
+const websiteLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${garage.url}/#website`,
+  name: 'Garage RNP',
+  url: new URL(import.meta.env.BASE_URL, Astro.site).href,
+  inLanguage: 'fr-FR',
+  publisher: { '@id': `${garage.url}/#garage` },
+};
 ---
 
-<Base title={title} description={description} preloadImage={hero.src}>
+<Base title={title} description={description} preloadImage={hero.src} jsonLd={[websiteLd]}>
   <Hero image={hero} fromPrice={minAmount} />
   <InfoBar />
 

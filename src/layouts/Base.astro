@@ -1,9 +1,11 @@
 ---
+import { getImage } from 'astro:assets';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { garage, openingHoursSpecification } from '../data/garage';
 import { sitePath } from '../utils/site-path';
+import facade from '../assets/photos/facade.webp';
 
 interface Props {
   title: string;
@@ -20,6 +22,10 @@ interface Props {
 const { title, description, breadcrumb, jsonLd = [], noindex = false, preloadImage } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = new URL(sitePath('/og-image.jpg'), Astro.site).href;
+// Vraie photo du garage pour les données structurées (Google préfère une photo réelle du lieu).
+const facadeImage = await getImage({ src: facade, format: 'jpg', width: 680 });
+const facadeUrl = new URL(facadeImage.src, Astro.site).href;
+const sameAs = [garage.links.googleBusiness, garage.links.leboncoin].filter(Boolean);
 
 const business = {
   '@context': 'https://schema.org',
@@ -29,7 +35,7 @@ const business = {
   url: `${garage.url}/`,
   telephone: garage.phone.intl,
   priceRange: garage.priceRange,
-  image: ogImage,
+  image: [facadeUrl, ogImage],
   logo: new URL(sitePath('/apple-touch-icon.png'), Astro.site).href,
   address: {
     '@type': 'PostalAddress',
@@ -40,9 +46,10 @@ const business = {
     addressCountry: garage.address.country,
   },
   hasMap: garage.links.googleMaps,
-  areaServed: ['Annecy', 'Meythet', 'Cran-Gevrier', 'Seynod', 'Haute-Savoie'],
+  ...(garage.geo ? { geo: { '@type': 'GeoCoordinates', latitude: garage.geo.latitude, longitude: garage.geo.longitude } } : {}),
+  areaServed: garage.areaServed.map((name) => ({ '@type': name === 'Haute-Savoie' ? 'AdministrativeArea' : 'City', name })),
   openingHoursSpecification: openingHoursSpecification(),
-  ...(garage.links.leboncoin ? { sameAs: [garage.links.leboncoin] } : {}),
+  ...(sameAs.length ? { sameAs } : {}),
 };
 
 const breadcrumbLd = breadcrumb
