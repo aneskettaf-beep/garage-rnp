@@ -41,9 +41,8 @@ export const garage = {
       'https://www.google.com/maps/dir/?api=1&destination=GARAGE+RNP+2+Av.+du+Pont+de+Tasset+74960+Annecy',
     // Profil Leboncoin du garage (fourni par le client le 2026-12-06). Une partie du stock seulement y est publiée.
     leboncoin: 'https://www.leboncoin.fr/profil/b801b9e4-0b06-455c-b02d-d54dd4e00559' as string | null,
-    // [À COMPLÉTER] URL de la fiche Google Business Profile (ex. https://maps.app.goo.gl/...).
-    // Tant que null, elle n'est pas ajoutée aux données structurées (sameAs).
-    googleBusiness: null as string | null,
+    // Fiche Google Business Profile du garage (fournie par le client le 2026-12-06).
+    googleBusiness: 'https://maps.app.goo.gl/eAEFKMugo6pJ17cU8' as string | null,
   },
   reviews: {
     // Mise à jour manuelle depuis la fiche Google. Affiché, jamais balisé en AggregateRating.
