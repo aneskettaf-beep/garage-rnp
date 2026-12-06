@@ -14,9 +14,10 @@ import rayonnage from '../assets/photos/rayonnage-pneus.webp';
 
 const minFitting = Math.min(...tyreFitting.map((p) => p.price));
 const minLabel = formatPrice({ label: '', price: minFitting, unit: 'roue' });
+const amountLabel = formatPrice({ label: '', price: minFitting });
 
-const title = `Montage pneus à Annecy, tarifs dès ${minLabel} | Garage RNP`;
-const description = `Pneus neufs et d'occasion, montage de pneus achetés en ligne à Annecy. Montage et équilibrage dès ${minLabel}. Réservation par téléphone au ${garage.phone.display}.`;
+const title = `Pneus d’occasion et montage à Annecy dès ${amountLabel} | Garage RNP`;
+const description = `Pneus d’occasion contrôlés et pneus neufs à Annecy. Montage et équilibrage dès ${minLabel}, pneus achetés en ligne acceptés. Stock au ${garage.phone.display}.`;
 
 const providerRef = { '@id': `${garage.url}/#garage` };
 
