@@ -6,6 +6,10 @@ import Footer from '../components/Footer.astro';
 import { garage, openingHoursSpecification } from '../data/garage';
 import { sitePath } from '../utils/site-path';
 import facade from '../assets/photos/facade.webp';
+// Polices visibles dès le premier écran (titre H1 et texte) : préchargées pour éviter le saut de police.
+// Même fichier que celui référencé par le CSS de @fontsource : Vite produit la même URL, pas de double téléchargement.
+import fontDisplay from '@fontsource/montserrat/files/montserrat-latin-900-italic.woff2?url';
+import fontBody from '@fontsource/inter/files/inter-latin-400-normal.woff2?url';
 
 interface Props {
   title: string;
@@ -79,7 +83,10 @@ const schemas = [business, ...(breadcrumbLd ? [breadcrumbLd] : []), ...jsonLd];
     {!noindex && <link rel="canonical" href={canonical} />}
     {noindex && <meta name="robots" content="noindex, follow" />}
     <meta name="theme-color" content="#0a0b0d" />
+    <link rel="preload" as="font" type="font/woff2" href={fontDisplay} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={fontBody} crossorigin />
     <link rel="icon" href={sitePath('/favicon.svg')} type="image/svg+xml" />
+    <link rel="manifest" href={sitePath('/site.webmanifest')} />
     <link rel="apple-touch-icon" href={sitePath('/apple-touch-icon.png')} />
     <link rel="sitemap" href={sitePath('/sitemap-index.xml')} />
     {preloadImage && <link rel="preload" as="image" href={preloadImage} fetchpriority="high" />}

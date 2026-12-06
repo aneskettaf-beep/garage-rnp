@@ -16,6 +16,8 @@ export default defineConfig({
   integrations: [
     sitemap({
       filter: (page) => !page.includes('/mentions-legales/') && !page.includes('/confidentialite/'),
+      // Date de génération du site : indique à Google que les pages ont été mises à jour.
+      lastmod: new Date(),
     }),
   ],
 });

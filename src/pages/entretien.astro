@@ -12,10 +12,10 @@ import mecanicien from '../assets/photos/mecanicien.jpg';
 import mecanicienRnp from '../assets/photos/mecanicien-rnp.jpg';
 
 // Photo de chaque prestation, dans l'ordre de maintenanceServices (Vidange, Révision, Freinage).
-const servicePhotos: Record<string, ImageMetadata> = {
-  Vidange: vidange,
-  Révision: atelier,
-  Freinage: mecanicien,
+const servicePhotos: Record<string, { src: ImageMetadata; alt: string }> = {
+  Vidange: { src: vidange, alt: 'Vidange d’huile moteur sous une voiture placée sur un pont élévateur' },
+  Révision: { src: atelier, alt: 'L’atelier du Garage RNP à Annecy : pont élévateur, pneus et outillage' },
+  Freinage: { src: mecanicien, alt: 'Mécanicien au travail sur le freinage d’une voiture, disque de frein visible' },
 };
 
 const title = 'Vidange, plaquettes et disques à Annecy | Garage RNP';
@@ -54,12 +54,12 @@ const jsonLd = maintenanceServices.map((s) => ({
             <li class="card">
               {servicePhotos[s.title] && (
                 <Picture
-                  src={servicePhotos[s.title]}
+                  src={servicePhotos[s.title].src}
                   formats={['avif']}
                   fallbackFormat="webp"
                   widths={[400, 600]}
                   sizes="(min-width: 768px) 380px, 100vw"
-                  alt=""
+                  alt={servicePhotos[s.title].alt}
                   class="card-photo"
                 />
               )}
