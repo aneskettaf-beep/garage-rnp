@@ -4,6 +4,7 @@ import CallButton from '../components/CallButton.astro';
 import Icon from '../components/Icon.astro';
 import PriceTable from '../components/PriceTable.astro';
 import PageHero from '../components/PageHero.astro';
+import LeboncoinStock from '../components/LeboncoinStock.astro';
 import { Picture } from 'astro:assets';
 import { garage, tyreFitting, otherServices, formatPrice, type Price } from '../data/garage';
 import { sitePath } from '../utils/site-path';
@@ -107,14 +108,7 @@ const anchors = [
         l'autre.
       </p>
       {
-        garage.links.leboncoin ? (
-          <p class="actions">
-            <a class="btn btn-outline" href={garage.links.leboncoin} rel="noopener">
-              <span>Voir le stock sur Leboncoin</span>
-              <Icon name="external" />
-            </a>
-          </p>
-        ) : (
+        !garage.links.leboncoin && (
           <p class="note">
             Appelez le garage au <a href={garage.phone.href}>{garage.phone.display}</a> pour connaître le
             stock disponible dans votre dimension.
@@ -122,6 +116,9 @@ const anchors = [
         )
       }
       </div>
+    </div>
+    <div class="container">
+      <LeboncoinStock class="lbc-occasion" />
     </div>
   </section>
 
@@ -131,7 +128,7 @@ const anchors = [
         src={pneuNeuf}
         formats={['avif']}
         fallbackFormat="webp"
-        widths={[480, 800]}
+        widths={[480, 800, 1152]}
         sizes="(min-width: 900px) 480px, 100vw"
         alt="Gros plan sur la bande de roulement d'un pneu neuf"
         class="feature-photo"
@@ -234,6 +231,10 @@ const anchors = [
 
   .anchors a:hover {
     border-color: var(--red);
+  }
+
+  :global(.lbc-occasion) {
+    margin-top: 2rem;
   }
 
   .feature {

@@ -1,0 +1,121 @@
+---
+// Encart « stock de pneus d'occasion » : lien vers le profil Leboncoin du garage + appel.
+// Une partie du stock seulement est publiée sur Leboncoin : le texte invite toujours à appeler.
+// Ne rend rien tant que garage.links.leboncoin est null.
+import Icon from './Icon.astro';
+import { garage } from '../data/garage';
+
+interface Props {
+  /** Titre affiché (balise p, pour ne pas casser la hiérarchie des titres de la page). */
+  title?: string;
+  class?: string;
+}
+const { title = 'Voir le stock de pneus d’occasion', class: className } = Astro.props;
+const url = garage.links.leboncoin;
+---
+
+{
+  url && (
+    <aside class:list={['lbc', className]} aria-label="Stock de pneus d’occasion sur Leboncoin">
+      <div class="text">
+        <p class="title">
+          <Icon name="tire" size={22} />
+          <span>{title}</span>
+        </p>
+        <p class="sub">
+          Une partie de notre stock est en ligne sur Leboncoin. <strong>Tout n’y est pas</strong> : appelez
+          pour connaître la dispo dans votre dimension.
+        </p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-lbc" href={url} target="_blank" rel="noopener">
+          <span>Voir sur Leboncoin</span>
+          <Icon name="external" size={18} />
+          <span class="visually-hidden">(nouvel onglet)</span>
+        </a>
+        <a class="btn btn-primary" href={garage.phone.href} aria-label={`Appeler le garage au ${garage.phone.display}`}>
+          <Icon name="phone" size={18} />
+          <span>Appeler</span>
+        </a>
+      </div>
+    </aside>
+  )
+}
+
+<style>
+  .lbc {
+    position: relative;
+    display: grid;
+    gap: 1rem;
+    padding: 1.1rem 1.1rem 1.2rem;
+    background:
+      linear-gradient(115deg, rgba(236, 90, 19, 0.16), transparent 55%),
+      var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid #ec5a13;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+  .title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0 0 0.35rem;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 900;
+    font-size: clamp(1.1rem, 4.6vw, 1.35rem);
+    line-height: 1.15;
+  }
+  .title :global(svg) {
+    color: #ff7a33;
+    flex-shrink: 0;
+  }
+  .sub {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.45;
+    color: #d4d4d8;
+  }
+  .sub strong {
+    color: #fff;
+  }
+  .actions {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 0.6rem;
+  }
+  .actions .btn {
+    min-height: 50px;
+    padding-inline: 0.75rem;
+    font-size: 0.98rem;
+  }
+  @media (max-width: 479px) {
+    .actions {
+      grid-template-columns: 1fr;
+    }
+  }
+  /* Orange Leboncoin assombri : contraste >= 4.5:1 avec le texte blanc. */
+  .btn-lbc {
+    background: #b84105;
+    color: #fff;
+  }
+  .btn-lbc:hover {
+    background: #d14b07;
+  }
+
+  @media (min-width: 760px) {
+    .lbc {
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 2rem;
+      padding: 1.4rem 1.75rem;
+    }
+    .actions {
+      display: flex;
+    }
+    .actions .btn {
+      padding-inline: 1.4rem;
+    }
+  }
+</style>

@@ -6,6 +6,7 @@ import InfoBar from '../components/InfoBar.astro';
 import ServiceCard from '../components/ServiceCard.astro';
 import ReviewsBlock from '../components/ReviewsBlock.astro';
 import MapBlock from '../components/MapBlock.astro';
+import LeboncoinStock from '../components/LeboncoinStock.astro';
 import CallButton from '../components/CallButton.astro';
 import Icon from '../components/Icon.astro';
 import { garage, tyreFitting, otherServices, formatPrice } from '../data/garage';
@@ -69,6 +70,7 @@ const description = `Garage RNP à Annecy (Pont de Tasset) : pneus neufs et d’
             class="photo-occasion"
           />
         </ServiceCard>
+        <LeboncoinStock class="lbc-home" />
         <ServiceCard title="Pneus neufs" href="/pneus/#neufs" text="Toutes dimensions, montés et équilibrés.">
           <Picture
             src={pneuNeuf}
@@ -201,6 +203,11 @@ const description = `Garage RNP à Annecy (Pont de Tasset) : pneus neufs et d’
     }
     .cards > :global(.featured) {
       grid-row: span 2;
+    }
+    /* Desktop : encart Leboncoin sur toute la largeur, sous les cartes. */
+    .cards > :global(.lbc-home) {
+      grid-column: 1 / -1;
+      order: 99;
     }
   }
 
